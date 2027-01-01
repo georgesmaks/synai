@@ -10,7 +10,14 @@
 - Linear team: `SYN`.
 - Linear project: `P-SYN-23 — SYN — Official Website & Web Wise Blog`.
 - GitHub repository: `georgesmaks/synai`.
-- Native Linear GitHub integration is already connected to the GitHub account; the exact repository webhook is pending owner sudo-mode confirmation.
+- Linear GitHub organization connection: Connected.
+- Personal GitHub account: Connected.
+- Code access: enabled.
+- Linear Agent repository access: restricted to `georgesmaks/synai` with **Read** permission.
+- Commit linking toggle: enabled, awaiting GitHub webhook.
+- Slack workspace: connected; team channel `#all-syn` is already configured.
+- Linear Notion issue/project preview integration: Connected.
+- Linear Agent Notion connector: OAuth popup opened but remained blank; connection not confirmed.
 
 ## Workstream routing
 | Linear label | GitHub workstream branch | Public target |
@@ -33,25 +40,33 @@ Every PR must contain a SYN issue key in its title or head branch. GitHub Action
 ## Expected lifecycle
 1. Linear issue enters In Progress when task branch work starts.
 2. PR opened as draft: issue remains In Progress.
-3. PR marked ready for review: move to In Review (if the native integration offers this mapping).
-4. PR merged to the target workstream branch or `main`: move to Done only when the Linear issue's acceptance criteria are satisfied.
+3. PR marked ready for review: move to In Review if the team automation is configured to do so.
+4. PR merged to the target branch: move to the mapped completion state only when acceptance criteria are satisfied.
 5. Failed checks or requested changes keep the issue open and are recorded in Linear.
 
-Do not assume all transitions are enabled until verified in Linear settings.
+Do not assume all transitions are enabled until verified in Team settings → Issues → Rules → Pull request and commit automations.
 
 ## Native integration scope
-- PR and commit linking: expected to be automatic when issue keys are present.
-- Commit linking requires a GitHub webhook. Install the repository-level webhook using the payload URL and secret generated inside Linear. Do not store the secret in Git, Linear issue text, Notion, screenshots or chat.
-- PR status automation: configure from Linear's GitHub settings only after confirming the exact available branch mappings.
-- GitHub Issues Sync: intentionally disabled.
-- Linear Agent / Automations: optional for summaries and scheduled reporting; they do not replace PR linking.
+- PR linking: a draft PR titled `SYN-263: configure continuous Linear–GitHub sync` was created and its attachment appeared in the `SYN-263` activity timeline.
+- Commit linking requires a GitHub webhook. Linear generated a repository webhook payload URL and secret; the setup modal is open but GitHub required owner sudo-mode re-authentication before repository settings could be changed. The secret was not copied into chat or source.
+- PR status automation must be configured in Team settings → Issues → Rules → Pull request and commit automations.
+- GitHub Issues Sync: intentionally not configured.
+- Linear Agent access to repository code is scoped to the single SYN repository and Read only.
+
+## CI verification
+- GitHub Actions workflow: `.github/workflows/linear-issue-link.yml`.
+- Validator: `scripts/check-linear-issue-link.mjs`.
+- Tests: `tests/check-linear-issue-link.mjs`.
+- Verified on Windows Node 26.14.0: PASS (4 cases).
+- GitHub Actions run #1 for draft PR #1: success.
+- PR #1 remains draft and unmerged.
 
 ## Other services
-- Notion: embed Linear project/issue/view links. Notion previews update when Linear content changes, but this is not full two-way task synchronization.
-- Slack: notifications and issue creation from messages, if connected and explicitly configured. Linear remains the task source of truth.
+- Notion: Linear's native issue/project preview integration is connected; previews reflect Linear changes after reload. This is not full two-way database synchronization. The separate Linear Agent Notion connector needs OAuth completion.
+- Slack: connected, and team notifications are routed to `#all-syn`.
 - PostHog: analytics source only. Do not write web events into the separate SYN API Check project.
 - Postman: API test evidence can be attached to Linear issues; it is not a task-sync system.
-- Google Search Console and GA4: reporting evidence is linked to the relevant Linear issues/project updates; no direct two-way task sync is expected.
+- Google Search Console and GA4: reporting evidence is linked to relevant Linear issues/project updates; no direct two-way task sync is expected.
 - Blogger: publishing state remains in Blogger; use Linear for workflow/approval and record the live URL after publishing.
 
 ## Security and duplication controls
@@ -60,9 +75,9 @@ Do not assume all transitions are enabled until verified in Linear settings.
 - Do not create the same task independently in GitHub Issues, Notion and Linear.
 - If a service cannot provide a real event/webhook integration, document it as a linked reference or evidence source, not as live sync.
 
-## Verification
-- Confirm repository access in Linear.
-- Confirm GitHub webhook delivery.
-- Confirm a test commit and PR appear on the same Linear issue.
-- Confirm PR lifecycle automation maps to the intended status.
-- Confirm a PR without a SYN key fails the repository check.
+## Verification still required
+- Owner completes GitHub sudo-mode confirmation.
+- Install repository webhook and verify delivery.
+- Confirm commit link appears on the same Linear issue.
+- Configure PR lifecycle automation and verify status transitions.
+- Complete the Linear Agent Notion OAuth connection or leave it as a simple preview integration.
