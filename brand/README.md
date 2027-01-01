@@ -43,3 +43,8 @@ This is a source asset commit only. It has not been applied to the live Blogger 
 - The current Blogger Contempo Dark template backup remains available under `backups/blogger/`.
 - `blogger-theme.css` is a source/reference styling layer; it has not been imported into the live Blogger template. The live Blogger changes above were applied using Blogger's native Theme Customizer.
 - Blogger article publication remains on Blogger; Google Sites is a branded navigation/resource hub and must link to Blogger rather than duplicating full article bodies.
+
+- Google Sites Blog page was updated to link directly to the canonical Blogger URL `https://www.synai.loc.cc/`, avoiding duplicate article bodies.
+- Google Sites About Syn page was replaced with SYN brand-purpose copy; the generic portfolio stock image and placeholder sections were removed.
+- Free Resources and Guides pages now have concise descriptions. Their full curated link lists remain to be built and verified.
+- Smart Fixes and AI Tools pages still require content inspection and population.
