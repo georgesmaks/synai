@@ -1,0 +1,51 @@
+:root {
+  color-scheme: dark;
+  --syn-bg: #050807;
+  --syn-surface: #061B13;
+  --syn-surface-raised: #09251A;
+  --syn-green: #00E58A;
+  --syn-emerald: #008878;
+  --syn-mint: #A6FFD7;
+  --syn-text: #E7FFF3;
+  --syn-muted: #87958E;
+  --syn-border: rgba(0, 229, 138, 0.22);
+
+  --syn-font-display: "Exo 2", "Rajdhani", sans-serif;
+  --syn-font-body: "Inter", system-ui, sans-serif;
+  --syn-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --syn-radius-sm: 4px;
+  --syn-radius-md: 8px;
+  --syn-radius-pill: 999px;
+  --syn-space-1: 4px;
+  --syn-space-2: 8px;
+  --syn-space-3: 12px;
+  --syn-space-4: 16px;
+  --syn-space-6: 24px;
+  --syn-space-8: 32px;
+  --syn-focus: 0 0 0 3px rgba(166, 255, 215, 0.8);
+}
+
+body {
+  background: var(--syn-bg);
+  color: var(--syn-text);
+  font-family: var(--syn-font-body);
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--syn-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
