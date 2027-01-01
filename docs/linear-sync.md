@@ -44,12 +44,20 @@ Every PR must contain a SYN issue key in its title or head branch. GitHub Action
 4. PR merged to the target branch: move to the mapped completion state only when acceptance criteria are satisfied.
 5. Failed checks or requested changes keep the issue open and are recorded in Linear.
 
-Do not assume all transitions are enabled until verified in Team settings → Issues → Rules → Pull request and commit automations.
+Verified in Team settings → Issues → Rules → Pull requests and commits:
+- Draft PR open → No action.
+- PR or commit open → In Progress.
+- PR review request or activity → In Review.
+- PR ready for merge → No action.
+- PR or commit merge → Done.
+- PR closed without merge → No action.
+
+These are team-wide defaults and therefore apply to both the `website` and `blog` target branches. Branch-specific overrides are not required for the current two-stream model.
 
 ## Native integration scope
 - PR linking: a draft PR titled `SYN-263: configure continuous Linear–GitHub sync` was created and its attachment appeared in the `SYN-263` activity timeline.
 - Commit linking requires a GitHub webhook. Linear generated a repository webhook payload URL and secret; the setup modal is open but GitHub required owner sudo-mode re-authentication before repository settings could be changed. The secret was not copied into chat or source.
-- PR status automation must be configured in Team settings → Issues → Rules → Pull request and commit automations.
+- PR lifecycle status automation is already configured in Team settings → Issues → Rules → Pull requests and commits, with the mappings listed above.
 - GitHub Issues Sync: intentionally not configured.
 - Linear Agent access to repository code is scoped to the single SYN repository and Read only.
 
