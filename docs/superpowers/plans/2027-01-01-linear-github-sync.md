@@ -4,9 +4,9 @@
 
 **Goal:** Make the single SYN Linear project and the single `georgesmaks/synai` GitHub repository stay linked during day-to-day development, without creating duplicate task trackers.
 
-**Architecture:** Use Linear's native GitHub integration for issue/PR/commit linking and PR lifecycle status automation. Use a repository-level GitHub webhook for commit events. Add a lightweight GitHub Actions check that requires a SYN issue identifier in every pull request. Linear remains the source of truth for tasks; GitHub remains the source of truth for code.
+**Architecture:** Use Linear's native GitHub integration for PR/commit linking and PR lifecycle status automation. Use a repository-level GitHub webhook for commit events. Add a lightweight GitHub Actions check requiring a SYN issue identifier in every pull request. Linear remains the source of truth for tasks; GitHub remains the source of truth for code.
 
-**Tech Stack:** Linear GitHub integration, GitHub repository webhook, GitHub Actions, Bash, GitHub REST API.
+**Tech Stack:** Linear GitHub integration, GitHub repository webhook, GitHub Actions, Node.js (built-in APIs only).
 
 **Spec:** `docs/superpowers/specs/2027-01-01-syn-website-blog-design.md`
 
@@ -28,8 +28,8 @@
 - PR title has an issue key but branch name does not — must pass.
 - Branch has an issue key but PR title does not — must pass.
 - Neither title nor branch has an issue key — must fail.
-- Multiple issue keys — allow linking but ensure PR body identifies intended primary issue.
-- Fork PRs and untrusted PR titles — validation must not execute untrusted code or expose secrets.
+- Lowercase or malformed issue key — must fail.
+- Untrusted PR titles must be passed as environment values, not interpolated into shell source.
 
 ---
 
@@ -39,39 +39,33 @@
 - Create: `docs/linear-sync.md`
 - Create: `docs/superpowers/plans/2027-01-01-linear-github-sync.md`
 
-**Interfaces:**
-- Produces: canonical linking rules and expected Linear/GitHub lifecycle mapping.
-
-- [ ] Record the native integration state and required owner action for the webhook.
-- [ ] Document exact issue-key syntax: `SYN-123`.
-- [ ] Document branch naming: `SYN-123/short-description`.
-- [ ] Document PR title naming: `SYN-123: concise change`.
-- [ ] Document no GitHub Issues mirror and no secret storage in source.
-- [ ] Verify both docs exist on the feature branch.
+- [x] Record the native integration state and required owner action for the webhook.
+- [x] Document exact issue-key syntax, branch naming, PR title naming and source-of-truth rules.
+- [x] Document no GitHub Issues mirror and no secret storage in source.
+- [x] Verify both docs exist on the feature branch.
 
 ### Task 2: Enforce Linear issue linking on pull requests
 
 **Files:**
-- Create: `scripts/check-linear-issue-link.sh`
-- Create: `tests/check-linear-issue-link.sh`
+- Create: `scripts/check-linear-issue-link.mjs`
+- Create: `tests/check-linear-issue-link.mjs`
 - Create: `.github/workflows/linear-issue-link.yml`
 
 **Interfaces:**
-- Script: `scripts/check-linear-issue-link.sh <pr-title> <head-branch>` → exit 0 if either value contains `SYN-[0-9]+`, otherwise exit 1.
-- Test script: runs positive and negative cases and exits non-zero on regression.
-- Workflow: pull_request opened/edited/synchronize/reopened; run tests then enforce the PR's title and head branch.
+- Script: `node scripts/check-linear-issue-link.mjs <pr-title> <head-branch>` → exit 0 if either value contains `SYN-[0-9]+`, otherwise exit 1.
+- Test script: `node tests/check-linear-issue-link.mjs`.
 
-- [ ] Write tests for title-only key, branch-only key and missing key.
-- [ ] Run tests and confirm the expected failure before implementation.
-- [ ] Implement the minimal shell validator.
-- [ ] Run tests and confirm all cases pass.
-- [ ] Add a pull-request workflow that runs on Ubuntu without third-party actions.
-- [ ] Verify YAML and shell files are present on the feature branch.
+- [x] Write tests for title-only key, branch-only key, missing key and lowercase key.
+- [x] Run tests before implementation and confirm the expected failure (missing validator).
+- [x] Implement the minimal Node.js validator.
+- [x] Run the exact repository test file on Windows Node 26.14.0: PASS (4 cases).
+- [x] Add a pull-request workflow on Ubuntu using built-in Node.js and actions/checkout.
+- [x] Verify GitHub Actions run #1: success.
 
 ### Task 3: Connect the exact repository and verify native sync
 
 **Files:**
-- Modify: Linear integration settings (UI only).
+- Modify: Linear GitHub integration settings (UI only).
 - Modify: GitHub repository webhook settings (UI only).
 
 **Interfaces:**
@@ -79,13 +73,14 @@
 - Linear project: `P-SYN-23`.
 - Team: `SYN`.
 
+- [x] Confirm Linear GitHub organization connection and personal GitHub account are Connected.
+- [x] Confirm code access is enabled.
+- [x] Enable commit linking in Linear; it is waiting for the repository webhook.
 - [ ] Owner completes GitHub sudo-mode confirmation.
-- [ ] Confirm exact repo access in Linear's GitHub integration.
-- [ ] Install repository-level webhook with Linear-generated URL and secret; never copy the secret into chat or source.
-- [ ] Enable commit and PR linking.
-- [ ] Configure branch/status automations if the available settings support the intended mapping.
-- [ ] Verify commit and PR activity appear on `SYN-263`.
-- [ ] Record evidence and any plan/permission limitations.
+- [ ] Install repository-level webhook with the Linear-generated URL and secret; never copy the secret into chat or source.
+- [ ] Verify webhook delivery and commit-to-issue linking.
+- [ ] Configure and verify PR lifecycle status automation and target-branch rules.
+- [x] Leave GitHub Issues Sync unconfigured to avoid duplicate task tracking.
 
 ### Task 4: Verify and document the end-to-end flow
 
@@ -93,9 +88,9 @@
 - Modify: `docs/linear-sync.md`
 - Modify: Linear issue `SYN-263`.
 
-- [ ] Create a test PR named `SYN-263: configure Linear GitHub sync`.
-- [ ] Verify the PR links back to the correct Linear issue.
-- [ ] Verify status transitions from PR activity.
+- [x] Create draft PR #1: `SYN-263: configure continuous Linear–GitHub sync`.
+- [x] Confirm PR is attached to the Linear issue activity.
+- [x] Confirm GitHub Actions run #1 passed.
+- [ ] Verify PR lifecycle status automation after team rules are configured.
 - [ ] Verify a commit links to the issue after webhook activation.
-- [ ] Keep the PR unmerged until preview and owner review.
-- [ ] Record any remaining owner-only action as a blocker, not as completed work.
+- [x] Keep PR #1 as draft and unmerged pending review and webhook completion.
