@@ -1,21 +1,35 @@
 :root {
   color-scheme: dark;
-  --syn-bg: #050807;
-  --syn-surface: #061B13;
-  --syn-surface-raised: #09251A;
-  --syn-green: #00E58A;
-  --syn-emerald: #008878;
-  --syn-mint: #A6FFD7;
-  --syn-text: #E7FFF3;
-  --syn-muted: #87958E;
-  --syn-border: rgba(0, 229, 138, 0.22);
 
-  --syn-font-display: "Exo 2", "Rajdhani", sans-serif;
-  --syn-font-body: "Inter", system-ui, sans-serif;
-  --syn-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Shared SYN brand palette, aligned to the approved 1s.bot visual identity. */
+  --syn-bg: #020503;
+  --syn-surface: #080D09;
+  --syn-surface-raised: #0C140E;
+  --syn-surface-soft: #101B13;
+  --syn-green: #00F078;
+  --syn-green-soft: #8DE8B2;
+  --syn-green-muted: #5FBF89;
+  --syn-green-deep: #07341D;
+  --syn-text: #F2F7F3;
+  --syn-text-soft: #CDD8D0;
+  --syn-muted: #A2B2A7;
+  --syn-muted-strong: #8FA697;
+  --syn-border: #203528;
+  --syn-border-strong: #31583D;
+  --syn-warning: #F0C674;
+  --syn-danger: #FF7777;
 
-  --syn-radius-sm: 4px;
-  --syn-radius-md: 8px;
+  /* Same type family as 1s.bot: Geist + Geist Mono. */
+  --syn-font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --syn-font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --syn-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --syn-content-max: 1180px;
+  --syn-page-gutter: clamp(20px, 4.2vw, 64px);
+  --syn-control-height: 48px;
+  --syn-radius-sm: 8px;
+  --syn-radius-md: 12px;
+  --syn-radius-lg: 18px;
   --syn-radius-pill: 999px;
   --syn-space-1: 4px;
   --syn-space-2: 8px;
@@ -23,26 +37,38 @@
   --syn-space-4: 16px;
   --syn-space-6: 24px;
   --syn-space-8: 32px;
-  --syn-focus: 0 0 0 3px rgba(166, 255, 215, 0.8);
+  --syn-focus: 0 0 0 3px rgba(141, 232, 178, 0.8);
+  --syn-motion-fast: 160ms;
+  --syn-motion-base: 220ms;
 }
 
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--syn-bg); }
 body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
   background: var(--syn-bg);
   color: var(--syn-text);
   font-family: var(--syn-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: none;
-  box-shadow: var(--syn-focus);
+  outline: 2px solid var(--syn-green);
+  outline-offset: 3px;
 }
 
+::selection { color: var(--syn-bg); background: var(--syn-green-soft); }
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
