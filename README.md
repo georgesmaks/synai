@@ -10,6 +10,11 @@
 - Blog: `blog` branch → `blog/` directory → Blogger theme/source for `blog.synai.loc.cc`
 - Shared system: `brand/`, `docs/`, `operations/`
 
+## Project control
+- **Linear project:** [SYN — Official Website & Web Wise Blog](https://linear.app/syn-work/project/syn-official-website-and-web-wise-blog-e54631e14c7d)
+- **Shared Platform & QA issue:** [SYN-263 — Continuous Linear ↔ GitHub sync](https://linear.app/syn-work/issue/SYN-263/configure-continuous-linear-github-synchronization-for-syn-repository)
+- Every pull request must reference a SYN issue key in its title or branch; GitHub Actions enforces this.
+
 ## Source-of-truth rules
 - Linear: project scope, tasks, milestones, approvals and QA status.
 - GitHub: code, design tokens, source assets, theme backups and release history.
