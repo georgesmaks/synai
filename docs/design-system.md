@@ -1,45 +1,53 @@
-# SYN Green Terminal — Design System
+# SYN Unified Design System
 
-## Brand
-Synergy AI → SYN.  
-Tagline: SYN — Think Beyond.  
-Publication: SYN AI Web Wise.
+## Brand alignment
+The 1s.bot repository is the visual identity reference only. Reuse the shared brand grammar—palette, typography, restrained emerald emphasis, clean dark surfaces and accessible interaction states. Do not copy its homepage layout, section order, content, product components, source code or API-specific UI.
 
-## Visual principle
-Premium technology interface with hacker-terminal cues, hexagonal geometry and DNA identity. Intelligent simplicity: rich composition, not a bare template.
-
-## Color tokens
-- `--syn-bg: #050807`
-- `--syn-surface: #061B13`
-- `--syn-green: #00E58A`
-- `--syn-emerald: #008878`
-- `--syn-mint: #A6FFD7`
-- `--syn-muted: #87958E`
-- `--syn-border: rgba(0,229,138,.24)`
+## Shared palette
+- Obsidian background: `#020503`
+- Terminal Emerald: `#00F078`
+- Soft mint: `#8DE8B2`
+- Muted emerald: `#5FBF89`
+- Deep green: `#07341D`
+- Off-white primary text: `#F2F7F3`
+- Secondary text: `#CDD8D0`
+- Muted text: `#A2B2A7`
+- Surface: `#080D09`
+- Raised surface: `#0C140E`
+- Border: `#203528`
 
 ## Typography
-- Exo 2: display and major headings.
-- Inter: body and long-form reading.
-- JetBrains Mono: labels, terminal/code and technical metadata.
+- Geist for display and body text.
+- Geist Mono for code, technical labels and metadata.
+- Load locally/self-host where the platform allows it. Avoid runtime font CSS dependencies on the main site.
+- Keep line lengths and line heights comfortable for editorial reading.
 
-## Logo
-Use the approved DNA double-helix emblem inside a dark circular badge. The canonical SVG lives in `brand/logo/syn-mark.svg`. Favicon variants derive from the same source. Never create independent marks for the main site and blog.
+## Main website — distinct composition
+Create a unique Synergy AI parent-brand homepage. It must not resemble a reskinned API Check homepage.
+- Strong editorial brand hero with a bespoke visual motif.
+- Distinct information architecture for Products, Services, Projects, Resources, About and Contact.
+- Use white/off-white as the primary text color; reserve green for key phrases, actions, focus and meaningful status.
+- Use asymmetric but balanced layout, refined grid, restrained depth and purposeful motion.
+- Avoid fake dashboards, invented product claims, testimonials, customers or metrics.
 
-## Main website direction
-- Editorial-tech hero with a distinctive visual centerpiece.
-- Layered surfaces, precise grid, restrained glows and hex motifs.
-- Product/service cards with strong typography and meaningful hierarchy.
-- Rich navigation and clear CTAs.
-- Interactive details should explain or help; no decorative animation overload.
+## Blog — editorial composition
+Blogger uses the same palette, Geist family, logo and visual language, but a different layout optimized for reading.
+- Off-white/white text on dark surfaces; emerald links, section markers and calls to action.
+- Clear title/category/date hierarchy and comfortable article measure.
+- Calm article canvas, readable body text, clear code blocks, tables and callouts.
+- Strong navigation, archive/category discovery and related posts.
+- No copied homepage hero or duplicated main-site sections.
 
-## Blogger direction
-- Shared identity but calmer article-reading canvas.
-- Strong title, category, author/date, table of contents where useful, readable body width, related posts and clear navigation.
-- Consistent buttons, links, headings, callouts and code blocks.
+## Interaction and accessibility
+- WCAG AA contrast: normal text >= 4.5:1; large text >= 3:1.
+- Keyboard navigation and visible focus.
+- Respect reduced motion and text zoom to 200%.
+- Motion communicates action/state; no perpetual decorative motion.
+- Minimum 44px target size for primary controls.
+- Mobile-first; no horizontal overflow or clipped controls.
 
-## Accessibility and performance
-- WCAG contrast review, visible focus, keyboard support.
-- Respect `prefers-reduced-motion`.
-- Mobile-first responsive layouts.
-- Optimized images, no huge animation/video by default.
-- No hidden text, fake code or low-contrast terminal texture.
+## Source governance
+- `brand/tokens.css` is the canonical cross-platform token source.
+- `brand/logo/syn-mark.svg` is the one approved DNA mark master.
+- Main website and Blogger theme must consume the same semantic tokens.
+- Do not create parallel logo masters, competing palettes or ad-hoc override files.
