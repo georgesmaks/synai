@@ -1,27 +1,202 @@
-/* SYN Green Terminal */
-html,body{background:#050807!important;color:#E7FFF3!important;font-family:Arial,sans-serif!important}
-body{background-image:none!important}
-.bg-photo,.bg-photo-overlay,.bg-photo-container{display:none!important}
-a,a:visited{color:#00E58A!important}a:hover,a:focus-visible{color:#A6FFD7!important}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #A6FFD7!important;outline-offset:3px}
-.centered-top-container,.centered-top-placeholder,.header-widget{background:#050807!important}
-.widget.Header h1,.widget.Header h1 a{color:#A6FFD7!important;font-family:Arial,sans-serif!important;font-weight:700!important;letter-spacing:.035em;text-shadow:0 0 18px rgba(0,229,138,.2)}
-.widget.Header p{color:#87958E!important}
-.post-outer-container,.blog-posts .post-outer-container{background:#092018!important;border:1px solid rgba(0,229,138,.24)!important;border-radius:12px!important;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:28px!important}
-.post-title,.post-title a{color:#A6FFD7!important;font-family:Arial,sans-serif!important;font-weight:600!important}
-.post-body{color:#E7FFF3!important;line-height:1.78!important}
-.post-body h2,.post-body h3,.post-body h4{color:#00E58A!important}
-.post-body pre,.post-body code,.post-body kbd{font-family:monospace!important}
-.post-body pre{background:#020604!important;border:1px solid rgba(0,229,138,.24)!important;border-left:3px solid #00E58A!important;border-radius:8px;color:#A6FFD7!important;overflow-x:auto;padding:16px}
-.post-body blockquote{border-left:3px solid #00E58A!important;background:rgba(0,229,138,.055);color:#A6FFD7!important;padding:12px 18px}
-.sidebar-container,.sidebar-container .widget{background:#06110C!important;color:#E7FFF3!important}
-.sidebar-container .widget .title,.widget .title{color:#00E58A!important}
-.tabs .selected{border-bottom-color:#00E58A!important}
-.tabs .selected a,.tabs li a{color:#E7FFF3!important;font-family:monospace!important}
-.tabs li a:hover{color:#00E58A!important}
-.post-footer,.post-header,.byline,.post-timestamp{color:#87958E!important}
-button,.blog-pager a,.widget input[type=submit]{background:#00E58A!important;border:1px solid #00E58A!important;border-radius:6px!important;color:#03110A!important;font-family:monospace!important;font-weight:600!important}
-button:hover,.blog-pager a:hover,.widget input[type=submit]:hover{background:#A6FFD7!important;border-color:#A6FFD7!important}
-input,textarea,select{background:#020A06!important;border:1px solid rgba(0,229,138,.24)!important;border-radius:6px!important;color:#E7FFF3!important}
-hr,.widget hr{border-color:rgba(0,229,138,.24)!important}
-@media(max-width:800px){.post-outer-container,.blog-posts .post-outer-container{border-radius:8px!important;padding:18px!important}.widget.Header h1{font-size:32px!important;line-height:1.12!important}}
+/* SYN AI Web Wise — editorial theme layer
+   Shared identity: Obsidian / Terminal Emerald / Off-white / Geist.
+   This file is source-only; it is not installed on the live Blogger theme.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --syn-bg: #020503;
+  --syn-surface: #080D09;
+  --syn-surface-raised: #0C140E;
+  --syn-green: #00F078;
+  --syn-mint: #8DE8B2;
+  --syn-deep-green: #07341D;
+  --syn-text: #F2F7F3;
+  --syn-text-soft: #CDD8D0;
+  --syn-muted: #A2B2A7;
+  --syn-border: #203528;
+  --syn-border-strong: #31583D;
+  --syn-font: "Geist", system-ui, sans-serif;
+  --syn-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--syn-bg);
+  color: var(--syn-text);
+  font-family: var(--syn-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image: none;
+  line-height: 1.7;
+}
+
+a,
+a:visited {
+  color: var(--syn-mint);
+  text-decoration-color: rgba(0, 240, 120, .35);
+  text-underline-offset: .18em;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--syn-green);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--syn-green);
+  outline-offset: 3px;
+}
+
+.centered-top-container,
+.centered-top-placeholder,
+.header-widget,
+.post-outer-container,
+.blog-posts .post-outer-container,
+.sidebar-container .widget {
+  background: var(--syn-surface);
+  border-color: var(--syn-border);
+}
+
+.widget.Header h1,
+.widget.Header h1 a,
+.post-title,
+.post-title a {
+  color: var(--syn-text);
+  font-family: var(--syn-font);
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.widget.Header p,
+.post-footer,
+.post-header,
+.byline,
+.post-timestamp {
+  color: var(--syn-muted);
+}
+
+.post-outer-container,
+.blog-posts .post-outer-container {
+  border: 1px solid var(--syn-border);
+  border-radius: 14px;
+  box-shadow: 0 14px 42px rgba(0, 0, 0, .24);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.post-body {
+  color: var(--syn-text-soft);
+  font-family: var(--syn-font);
+  font-size: 16px;
+  line-height: 1.82;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4,
+.widget .title {
+  color: var(--syn-green);
+  font-family: var(--syn-font);
+  font-weight: 650;
+}
+
+.post-body pre,
+.post-body code,
+.post-body kbd {
+  font-family: var(--syn-mono);
+}
+
+.post-body pre {
+  overflow-x: auto;
+  padding: 16px;
+  border: 1px solid var(--syn-border);
+  border-left: 3px solid var(--syn-green);
+  border-radius: 10px;
+  background: #030704;
+  color: var(--syn-mint);
+}
+
+.post-body blockquote {
+  padding: 14px 18px;
+  border-left: 3px solid var(--syn-green);
+  background: rgba(0, 240, 120, .055);
+  color: var(--syn-text);
+}
+
+.tabs .selected {
+  border-bottom-color: var(--syn-green);
+}
+
+.tabs .selected a,
+.tabs li a {
+  color: var(--syn-text-soft);
+  font-family: var(--syn-mono);
+}
+
+.tabs li a:hover {
+  color: var(--syn-green);
+}
+
+button,
+.blog-pager a,
+.widget input[type="submit"] {
+  min-height: 44px;
+  border: 1px solid var(--syn-green);
+  border-radius: 8px;
+  background: var(--syn-green);
+  color: #020503;
+  font-family: var(--syn-font);
+  font-weight: 650;
+}
+
+button:hover,
+.blog-pager a:hover,
+.widget input[type="submit"]:hover {
+  background: var(--syn-mint);
+  border-color: var(--syn-mint);
+}
+
+input,
+textarea,
+select {
+  background: var(--syn-surface-raised);
+  border: 1px solid var(--syn-border-strong);
+  border-radius: 8px;
+  color: var(--syn-text);
+  font-family: var(--syn-font);
+}
+
+hr,
+.widget hr {
+  border-color: var(--syn-border);
+}
+
+@media (max-width: 800px) {
+  .post-outer-container,
+  .blog-posts .post-outer-container {
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .post-body {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
