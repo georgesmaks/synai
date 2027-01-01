@@ -79,7 +79,7 @@
 - [ ] Owner completes GitHub sudo-mode confirmation.
 - [ ] Install repository-level webhook with the Linear-generated URL and secret; never copy the secret into chat or source.
 - [ ] Verify webhook delivery and commit-to-issue linking.
-- [ ] Configure and verify PR lifecycle status automation and target-branch rules.
+- [x] Verify team PR lifecycle status automation: draft open → No action; open → In Progress; review activity → In Review; ready for merge → No action; merge → Done; closed without merge → No action.
 - [x] Leave GitHub Issues Sync unconfigured to avoid duplicate task tracking.
 
 ### Task 4: Verify and document the end-to-end flow
@@ -91,6 +91,6 @@
 - [x] Create draft PR #1: `SYN-263: configure continuous Linear–GitHub sync`.
 - [x] Confirm PR is attached to the Linear issue activity.
 - [x] Confirm GitHub Actions run #1 passed.
-- [ ] Verify PR lifecycle status automation after team rules are configured.
+- [x] Verify the team status mappings are configured; live event transition remains to be verified after the PR is marked ready for review.
 - [ ] Verify a commit links to the issue after webhook activation.
 - [x] Keep PR #1 as draft and unmerged pending review and webhook completion.
