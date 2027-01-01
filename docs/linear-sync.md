@@ -72,7 +72,7 @@ These are team-wide defaults and therefore apply to both the `website` and `blog
 ## Other services
 - Notion: Linear's native issue/project preview integration is connected; previews reflect Linear changes after reload. This is not full two-way database synchronization. The separate Linear Agent Notion connector needs OAuth completion.
 - Slack: connected, and team notifications are routed to `#all-syn`.
-- PostHog: analytics source only. Do not write web events into the separate SYN API Check project.
+- PostHog: analytics source only. Do not write web events into the separate SYN API Check project. Linear Agent OAuth was initiated with access limited to that project and Read permissions; automations are disabled, and Google sign-in is pending.
 - Postman: API test evidence can be attached to Linear issues; it is not a task-sync system.
 - Google Search Console and GA4: reporting evidence is linked to relevant Linear issues/project updates; no direct two-way task sync is expected.
 - Blogger: publishing state remains in Blogger; use Linear for workflow/approval and record the live URL after publishing.
