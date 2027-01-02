@@ -1530,6 +1530,31 @@ summary:focus-visible,
 @media (max-width: 760px) {
   .syn-header-top {
     flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  /* Keep the long Blogger description from overflowing the mobile header. */
+  .syn-brand-group {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .syn-brand-group > .widget.Header,
+  .syn-brand-group > .widget.Header .header-inner {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .syn-site-tagline {
+    max-width: calc(100vw - 92px);
+    white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    font-size: 0.64rem;
   }
 
   .syn-header-actions {
