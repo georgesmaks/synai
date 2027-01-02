@@ -47,3 +47,19 @@ No framework or paid dependency is required. Use the Cloudflare account that own
 - Do not change the Blogger subdomain, its CNAME, mail records or Google verification records.
 - Do not attach `synai.loc.cc` to production until preview QA is accepted.
 - GitHub installation for `georgesmaks` must be connected to the Cloudflare account that owns `synai.loc.cc` before enabling branch-based automatic deployments.
+
+## Performance and search readiness — 2027-01-02
+
+- Uses the approved `website/assets/Syn_logo.png` (the middle Syn mark from the approved three-mark identity), not the old DNA-only symbol.
+- The whole-logo float/glow and orbit animations were removed. The static Syn mark remains stable; DNA-only movement is not yet approved for production.
+- Google Fonts import removed; system UI font stack used to avoid a third-party font request.
+- Header backdrop blur removed to reduce scroll/rendering cost.
+- Shared design tokens are loaded locally from `/tokens.css`.
+- Images have explicit dimensions; hero logo uses high fetch priority and below-fold logos are lazy loaded.
+- Blog latest-article cards load through Blogger JSONP because the public feed has no CORS header; card titles and summaries are inserted with `textContent`, and article links are restricted to the HTTPS blog host.
+- When Blogger has no public posts, the section shows a neutral empty state instead of failing.
+- Canonical, title, meta description, robots meta, Open Graph/Twitter card data and Organization JSON-LD are included.
+- `robots.txt` and `sitemap.xml` are present. The sitemap currently lists only the root homepage.
+- Core Web Vitals have **not** been measured yet. Run PageSpeed Insights / Lighthouse after a Cloudflare preview is deployed. Targets: LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 at the 75th percentile.
+- Production domain is not attached yet. `synai.loc.cc` currently redirects to Blogger through the active Blogger Redirect domain option. Keep this enabled until Cloudflare Worker preview is deployed and verified, then coordinate DNS + Blogger redirect cutover.
+- Cloudflare deployment remains blocked until the GitHub App installation for `georgesmaks` is connected to the correct Cloudflare `mr.smaks` account.
