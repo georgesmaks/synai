@@ -13,9 +13,7 @@ export default {
         site: "main",
         status: "ready"
       }, {
-        headers: {
-          "cache-control": "no-store"
-        }
+        headers: { "cache-control": "no-store" }
       });
     }
 

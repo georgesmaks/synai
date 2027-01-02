@@ -1,18 +1,34 @@
-# Main Website — synai.loc.cc
+# SYN Main Site Worker
 
-Branch: `website`  
-Production target: Cloudflare Workers Free  
-Canonical host: `https://synai.loc.cc/`
+Dedicated Cloudflare Worker for the official SYN Main Site.
 
-## Intended pages
-Home, Products, Services, Projects, Resources, About, Contact.
+- Worker: `synai-main-website`
+- Intended hostname: `synai.loc.cc`
+- Health endpoint: `/health`
+- Cloudflare CLI: `cf` only
+- Project root: `website/`
 
-## Build gates
-- Approved visual direction and information architecture.
-- Responsive desktop/tablet/mobile.
-- Accessibility and keyboard checks.
-- SEO metadata, canonical, robots and sitemap.
-- Preview deployment and functional tests.
-- Production release only after explicit owner approval.
+## Local development
 
-Do not replace the current root deployment until the new preview is accepted.
+Run from this directory:
+
+```sh
+npm install
+npx cf dev
+```
+
+## Build and deploy
+
+```sh
+npx cf build
+npx cf deploy --dry-run
+npx cf deploy
+```
+
+CI authentication uses GitHub Actions secrets:
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+Never place token values in this repository.
+
+Attach the custom domain only after confirming the Cloudflare account owns `synai.loc.cc`. Blogger and Personal Site stay separate.
