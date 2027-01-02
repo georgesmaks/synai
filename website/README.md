@@ -1,18 +1,41 @@
 # Main Website — synai.loc.cc
 
-Branch: `website`  
-Production target: Cloudflare Workers Free  
-Canonical host: `https://synai.loc.cc/`
+**Branch:** `website` in `georgesmaks/synai`  
+**Hosting target:** Cloudflare Free (Git-connected deployment pending GitHub App authorization)  
+**Canonical host:** https://synai.loc.cc/
 
-## Intended pages
-Home, Products, Services, Projects, Resources, About, Contact.
+## Scope
+The main Synergy AI website is a distinct parent-brand home. It is not the Blogger blog and not the personal profile site at `syn.is-an.ai`.
 
-## Build gates
-- Approved visual direction and information architecture.
-- Responsive desktop/tablet/mobile.
-- Accessibility and keyboard checks.
-- SEO metadata, canonical, robots and sitemap.
-- Preview deployment and functional tests.
-- Production release only after explicit owner approval.
+## Information architecture
+- Home / brand introduction
+- Approach / meaning of Synergy
+- What we do / practical AI, connected workflows and simple solutions
+- Projects / expandable project directory
+- Journal / links to SYN AI Web Wise at `https://blog.synai.loc.cc/`
+- Contact / clear next step through the journal until a dedicated contact channel is approved
 
-Do not replace the current root deployment until the new preview is accepted.
+## Build
+Cloudflare Pages build command:
+
+```sh
+mkdir -p dist && cp -R website/. dist/ && cp brand/tokens.css dist/tokens.css
+```
+
+Output directory: `dist`  
+Root directory: `/`  
+No framework or paid dependency is required.
+
+## SEO and QA
+- Canonical URL, description and Open Graph metadata are included.
+- `robots.txt` and `sitemap.xml` are included.
+- The approved logo master is copied to `website/assets/syn-mark.svg`.
+- Shared design tokens are sourced from `brand/tokens.css` at build time.
+- Responsive navigation, reduced-motion support, keyboard focus and mobile layout are included.
+- Verify production hostname only after preview and domain cutover approval.
+
+## Release guardrails
+- Use the `website` branch for this workstream.
+- Do not change the Blogger subdomain, its CNAME, mail records or Google verification records.
+- Do not attach `synai.loc.cc` to production until preview QA is accepted.
+- The GitHub installation for `georgesmaks` must be connected to the Cloudflare account that owns `synai.loc.cc` before enabling branch-based automatic deployments.
