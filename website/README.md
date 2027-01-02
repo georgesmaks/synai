@@ -1,7 +1,8 @@
 # Main Website — synai.loc.cc
 
 **Branch:** `website` in `georgesmaks/synai`  
-**Hosting target:** Cloudflare Free (Git-connected deployment pending GitHub App authorization)  
+**Hosting target:** Cloudflare Workers + Static Assets (Free-first)  
+**Worker name:** `synai-main`  
 **Canonical host:** https://synai.loc.cc/
 
 ## Scope
@@ -15,16 +16,17 @@ The main Synergy AI website is a distinct parent-brand home. It is not the Blogg
 - Journal / links to SYN AI Web Wise at `https://blog.synai.loc.cc/`
 - Contact / clear next step through the journal until a dedicated contact channel is approved
 
-## Build
-Cloudflare Pages build command:
+## Build and deploy
+The root `wrangler.jsonc` deploys the `website/` directory as Cloudflare Worker static assets.
+
+Before deployment, copy the canonical shared tokens into the static asset directory:
 
 ```sh
-mkdir -p dist && cp -R website/. dist/ && cp brand/tokens.css dist/tokens.css
+cp brand/tokens.css website/tokens.css
+npx wrangler deploy
 ```
 
-Output directory: `dist`  
-Root directory: `/`  
-No framework or paid dependency is required.
+No framework or paid dependency is required. Use the Cloudflare account that owns `synai.loc.cc`.
 
 ## SEO and QA
 - Canonical URL, description and Open Graph metadata are included.
@@ -32,10 +34,10 @@ No framework or paid dependency is required.
 - The approved logo master is copied to `website/assets/syn-mark.svg`.
 - Shared design tokens are sourced from `brand/tokens.css` at build time.
 - Responsive navigation, reduced-motion support, keyboard focus and mobile layout are included.
-- Verify production hostname only after preview and domain cutover approval.
+- Verify a preview URL before attaching the production hostname.
 
 ## Release guardrails
 - Use the `website` branch for this workstream.
 - Do not change the Blogger subdomain, its CNAME, mail records or Google verification records.
 - Do not attach `synai.loc.cc` to production until preview QA is accepted.
-- The GitHub installation for `georgesmaks` must be connected to the Cloudflare account that owns `synai.loc.cc` before enabling branch-based automatic deployments.
+- GitHub installation for `georgesmaks` must be connected to the Cloudflare account that owns `synai.loc.cc` before enabling branch-based automatic deployments.
