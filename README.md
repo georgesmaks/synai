@@ -18,6 +18,11 @@ These are not one combined website. This repository groups their source, assets,
 - Personal Site: dedicated folder/branch and deployment mapping to be documented when its canonical hostname and source are confirmed.
 - Shared source: `brand/`, `docs/`, `operations/`.
 
+## Project control
+- **Linear project:** [SYN — Official Website & Web Wise Blog](https://linear.app/syn-work/project/syn-official-website-and-web-wise-blog-e54631e14c7d)
+- **Shared Platform & QA issue:** [SYN-263 — Continuous Linear ↔ GitHub sync](https://linear.app/syn-work/issue/SYN-263/configure-continuous-linear-github-synchronization-for-syn-repository)
+- Every pull request must reference a SYN issue key in its title or branch; GitHub Actions enforces this.
+
 ## Source-of-truth rules
 
 - Linear: project scope, site-specific tasks, milestones, approvals, QA status, and evidence.

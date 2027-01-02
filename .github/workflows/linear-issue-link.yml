@@ -1,0 +1,25 @@
+name: Linear issue reference
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  require-linear-issue:
+    name: Require a Linear issue reference
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Test the issue-link validator
+        run: node tests/check-linear-issue-link.mjs
+
+      - name: Validate pull request title or branch
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: node scripts/check-linear-issue-link.mjs "$PR_TITLE" "$HEAD_BRANCH"
