@@ -19,12 +19,14 @@ The main Synergy AI website is a distinct parent-brand home. It is not the Blogg
 ## Build and deploy
 The root `wrangler.jsonc` deploys the `website/` directory as Cloudflare Worker static assets.
 
-Before deployment, copy the canonical shared tokens into the static asset directory:
+Run the automated QA check before deploying:
 
 ```sh
-cp brand/tokens.css website/tokens.css
+node scripts/check-website.mjs
 npx wrangler deploy
 ```
+
+Note: Do **not** blindly overwrite `website/tokens.css` with `brand/tokens.css` — `website/tokens.css` intentionally uses a system UI font stack to avoid third-party font requests while keeping all `--syn-*` color tokens aligned with `brand/tokens.css` (enforced by `scripts/check-website.mjs`).
 
 No framework or paid dependency is required. Use the Cloudflare account that owns `synai.loc.cc`.
 
@@ -38,7 +40,8 @@ No framework or paid dependency is required. Use the Cloudflare account that own
 - Canonical URL, description and Open Graph metadata are included.
 - `robots.txt` and `sitemap.xml` are included.
 - The approved logo master is copied to `website/assets/syn-mark.svg`.
-- Shared design tokens are sourced from `brand/tokens.css` at build time.
+- Shared design tokens in `website/tokens.css` are checked against `brand/tokens.css` color tokens by `scripts/check-website.mjs`.
+- GitHub Actions workflow `.github/workflows/website-qa.yml` runs `node scripts/check-website.mjs` on PRs and pushes to `website`.
 - Responsive navigation, reduced-motion support, keyboard focus and mobile layout are included.
 - Verify a preview URL before attaching the production hostname.
 
