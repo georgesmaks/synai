@@ -1,0 +1,2277 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+
+  <title>
+    <b:if cond='data:view.isHomepage'>
+      <data:blog.title/> — Practical AI, Smart Fixes &amp; Free Tools
+    <b:elseif cond='data:view.isSingleItem'/>
+      <data:view.title.escaped/> | <data:blog.title/>
+    <b:elseif cond='data:view.isLabelSearch'/>
+      <data:view.search.label/> | <data:blog.title/>
+    <b:elseif cond='data:view.isSearch'/>
+      Search: <data:view.search.query/> | <data:blog.title/>
+    <b:elseif cond='data:view.isArchive'/>
+      Archive: <data:blog.pageName/> | <data:blog.title/>
+    <b:elseif cond='data:view.isError'/>
+      Page Not Found | <data:blog.title/>
+    <b:else/>
+      <data:blog.pageTitle/>
+    </b:if>
+  </title>
+
+  <!-- Canonical & Meta Description -->
+  <link expr:href='data:view.url.canonical' rel='canonical'/>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='description'/>
+  </b:if>
+
+  <!-- Robots -->
+  <b:if cond='data:view.isError'>
+    <meta content='noindex, nofollow' name='robots'/>
+  <b:elseif cond='data:view.isSearch and !data:view.isLabelSearch'/>
+    <meta content='noindex, follow' name='robots'/>
+  </b:if>
+
+  <!-- Open Graph & Social Cards -->
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <meta expr:content='data:view.isSingleItem ? &quot;article&quot; : &quot;website&quot;' property='og:type'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+  <meta expr:content='data:view.isHomepage ? data:blog.title : data:view.title.escaped' property='og:title'/>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' property='og:description'/>
+  </b:if>
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='data:view.featuredImage' property='og:image'/>
+    <meta content='summary_large_image' name='twitter:card'/>
+    <meta expr:content='data:view.featuredImage' name='twitter:image'/>
+  <b:else/>
+    <meta content='summary' name='twitter:card'/>
+  </b:if>
+  <meta expr:content='data:view.isHomepage ? data:blog.title : data:view.title.escaped' name='twitter:title'/>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='twitter:description'/>
+  </b:if>
+
+  <!-- Theme Color (Obsidian) -->
+  <meta content='#020503' name='theme-color'/>
+
+  <!-- Feed Discovery (Atom & RSS) -->
+  <link expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;' expr:title='data:blog.title + &quot; — Atom&quot;' rel='alternate' type='application/atom+xml'/>
+  <link expr:href='data:blog.homepageUrl + &quot;feeds/posts/default?alt=rss&quot;' expr:title='data:blog.title + &quot; — RSS&quot;' rel='alternate' type='application/rss+xml'/>
+
+  <!-- Typography: Geist & Geist Mono (with graceful system fallbacks) -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+
+  <!-- Blogger AdSense Compatibility (preserves existing blog/auto-ads config) -->
+  <b:if cond='(data:widgets.AdSense.first or data:blog.adsenseClientId) and not data:blog.adsenseAutoAds'>
+    <script async='async' src='//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'/>
+  </b:if>
+
+  <!-- Theme CSS & Blogger Theme Designer Variables -->
+  <b:skin version='1.3.3'><![CDATA[
+/*
+-----------------------------------------------
+SYN AI Web Wise — Blogger Theme
+Identity: SYN Green Terminal (Obsidian / Terminal Emerald / Off-white / Soft Mint)
+Canonical tokens: brand/tokens.css
+Master mark: brand/logo/syn-mark.svg
+Note: Source-only template. Do not deploy without owner approval and backup.
+-----------------------------------------------
+*/
+
+/* Variable definitions
+   ====================
+   <Group description="SYN Brand Palette" selector="body">
+     <Variable name="syn.bg" description="Obsidian Background" type="color" default="#020503" value="#020503"/>
+     <Variable name="syn.surface" description="Surface" type="color" default="#080D09" value="#080D09"/>
+     <Variable name="syn.surface.raised" description="Raised Surface" type="color" default="#0C140E" value="#0C140E"/>
+     <Variable name="syn.surface.soft" description="Soft Surface" type="color" default="#101B13" value="#101B13"/>
+     <Variable name="syn.green" description="Terminal Emerald" type="color" default="#00F078" value="#00F078"/>
+     <Variable name="syn.mint" description="Soft Mint" type="color" default="#8DE8B2" value="#8DE8B2"/>
+     <Variable name="syn.green.muted" description="Muted Emerald" type="color" default="#5FBF89" value="#5FBF89"/>
+     <Variable name="syn.green.deep" description="Deep Green" type="color" default="#07341D" value="#07341D"/>
+     <Variable name="syn.text" description="Primary Off-White Text" type="color" default="#F2F7F3" value="#F2F7F3"/>
+     <Variable name="syn.text.soft" description="Secondary Text" type="color" default="#CDD8D0" value="#CDD8D0"/>
+     <Variable name="syn.muted" description="Muted Text" type="color" default="#A2B2A7" value="#A2B2A7"/>
+     <Variable name="syn.border" description="Border" type="color" default="#203528" value="#203528"/>
+     <Variable name="syn.border.strong" description="Strong Border" type="color" default="#31583D" value="#31583D"/>
+   </Group>
+
+   <Group description="SYN Typography" selector="body">
+     <Variable name="body.font" description="Body Font" type="font" default="normal 400 16px 'Geist', ui-sans-serif, system-ui, sans-serif" value="normal 400 16px 'Geist', ui-sans-serif, system-ui, sans-serif"/>
+     <Variable name="mono.font" description="Monospace Font" type="font" default="normal 400 14px 'Geist Mono', ui-monospace, SFMono-Regular, monospace" value="normal 400 14px 'Geist Mono', ui-monospace, SFMono-Regular, monospace"/>
+   </Group>
+*/
+
+:root {
+  color-scheme: dark;
+  --syn-bg: $(syn.bg);
+  --syn-surface: $(syn.surface);
+  --syn-surface-raised: $(syn.surface.raised);
+  --syn-surface-soft: $(syn.surface.soft);
+  --syn-green: $(syn.green);
+  --syn-green-soft: $(syn.mint);
+  --syn-green-muted: $(syn.green.muted);
+  --syn-green-deep: $(syn.green.deep);
+  --syn-text: $(syn.text);
+  --syn-text-soft: $(syn.text.soft);
+  --syn-muted: $(syn.muted);
+  --syn-border: $(syn.border);
+  --syn-border-strong: $(syn.border.strong);
+  --syn-warning: #F0C674;
+  --syn-danger: #FF7777;
+  --syn-font-display: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --syn-font-body: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --syn-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --syn-content-max: 1180px;
+  --syn-measure: 72ch;
+  --syn-gutter: clamp(16px, 4vw, 40px);
+  --syn-radius-sm: 8px;
+  --syn-radius-md: 12px;
+  --syn-radius-lg: 16px;
+  --syn-radius-pill: 999px;
+  --syn-control-h: 44px;
+  --syn-focus: 0 0 0 3px rgba(141, 232, 178, 0.72);
+  --syn-motion-fast: 160ms;
+  --syn-motion-base: 220ms;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--syn-bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--syn-bg);
+  color: var(--syn-text);
+  font-family: var(--syn-font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img, svg, iframe, video, embed, object {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--syn-green-soft);
+  text-decoration-color: rgba(0, 240, 120, 0.35);
+  text-underline-offset: 0.2em;
+  transition: color var(--syn-motion-fast) ease, border-color var(--syn-motion-fast) ease, background-color var(--syn-motion-fast) ease;
+}
+
+a:visited {
+  color: var(--syn-green-soft);
+}
+
+a:hover {
+  color: var(--syn-green);
+  text-decoration-color: var(--syn-green);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--syn-green);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--syn-bg);
+  background: var(--syn-green-soft);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.syn-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Skip link */
+.syn-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--syn-control-h);
+  padding: 10px 18px;
+  border-radius: var(--syn-radius-sm);
+  background: var(--syn-green);
+  color: var(--syn-bg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.syn-skip-link:focus {
+  top: 16px;
+  color: var(--syn-bg);
+}
+
+/* Layout shell */
+.syn-container {
+  width: 100%;
+  max-width: var(--syn-content-max);
+  margin: 0 auto;
+  padding-inline: var(--syn-gutter);
+}
+
+/* Header */
+.syn-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--syn-border);
+  background: rgba(2, 5, 3, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.syn-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+}
+
+.syn-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.syn-brand-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.syn-brand-mark svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.widget.Header {
+  margin: 0;
+}
+
+.syn-site-title,
+.syn-site-title a {
+  margin: 0;
+  color: var(--syn-text);
+  font-family: var(--syn-font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.syn-site-title a:hover {
+  color: var(--syn-green);
+}
+
+.syn-site-tagline {
+  margin: 2px 0 0;
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.syn-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Search in Header */
+.syn-search-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--syn-surface);
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-pill);
+  padding: 3px 4px 3px 14px;
+  transition: border-color var(--syn-motion-fast) ease;
+}
+
+.syn-search-form:focus-within {
+  border-color: var(--syn-green);
+}
+
+.syn-search-input {
+  width: clamp(120px, 16vw, 220px);
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--syn-text);
+  font-family: var(--syn-font-body);
+  font-size: 0.875rem;
+}
+
+.syn-search-input::placeholder {
+  color: var(--syn-muted);
+}
+
+.syn-search-input:focus-visible {
+  outline: none;
+}
+
+.syn-search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--syn-border-strong);
+  border-radius: var(--syn-radius-pill);
+  background: var(--syn-green-deep);
+  color: var(--syn-green);
+  font-family: var(--syn-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.syn-search-submit:hover {
+  background: var(--syn-green);
+  border-color: var(--syn-green);
+  color: var(--syn-bg);
+}
+
+/* Mobile menu button */
+.syn-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--syn-control-h);
+  min-height: var(--syn-control-h);
+  padding: 0 12px;
+  border: 1px solid var(--syn-border-strong);
+  border-radius: var(--syn-radius-sm);
+  background: var(--syn-surface);
+  color: var(--syn-text);
+  font-family: var(--syn-font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.syn-menu-toggle:hover {
+  border-color: var(--syn-green);
+  color: var(--syn-green);
+}
+
+/* Category Navigation Bar */
+.syn-nav-bar {
+  border-top: 1px solid rgba(32, 53, 40, 0.75);
+  background: rgba(8, 13, 9, 0.85);
+}
+
+.syn-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.syn-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--syn-radius-sm);
+  color: var(--syn-text-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.syn-nav-list a:hover,
+.syn-nav-list a.is-active {
+  background: var(--syn-green-deep);
+  color: var(--syn-green);
+}
+
+/* Optional Blogger PageList top section */
+.syn-pagelist-wrap {
+  border-top: 1px solid rgba(32, 53, 40, 0.5);
+}
+
+.widget.PageList ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.widget.PageList li a {
+  color: var(--syn-muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.widget.PageList li.selected a,
+.widget.PageList li a:hover {
+  color: var(--syn-green);
+}
+
+/* Main Grid */
+.syn-main-wrap {
+  padding-block: clamp(24px, 4vw, 44px) clamp(48px, 6vw, 72px);
+}
+
+.syn-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+.syn-content-col {
+  min-width: 0;
+}
+
+.syn-sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* AdSense Safe Container */
+.syn-ads-zone {
+  margin-block: 0 24px;
+}
+
+.vertical-ad-container .widget.AdSense {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px dashed var(--syn-border);
+  border-radius: var(--syn-radius-md);
+  background: var(--syn-surface);
+  text-align: center;
+}
+
+.inline-ad {
+  margin-block: 24px;
+  padding: 12px;
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-md);
+  background: var(--syn-surface);
+  text-align: center;
+}
+
+/* Editorial Hero Banner (Homepage) */
+.syn-hero-strip {
+  margin-bottom: 24px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-lg);
+  background:
+    radial-gradient(600px circle at 100% 0%, rgba(0, 240, 120, 0.08), transparent 60%),
+    var(--syn-surface);
+}
+
+.syn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--syn-green);
+  font-family: var(--syn-font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.syn-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--syn-green);
+  box-shadow: 0 0 10px rgba(0, 240, 120, 0.6);
+}
+
+.syn-hero-title {
+  margin: 0 0 10px;
+  color: var(--syn-text);
+  font-family: var(--syn-font-display);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.syn-hero-desc {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--syn-text-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* Featured Post Card */
+.syn-featured-card {
+  margin-bottom: 24px;
+  border: 1px solid var(--syn-border-strong);
+  border-radius: var(--syn-radius-lg);
+  background: var(--syn-surface-raised);
+  overflow: hidden;
+}
+
+.syn-featured-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.syn-featured-media img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--syn-border);
+}
+
+.syn-featured-body {
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.syn-featured-title {
+  margin: 8px 0 10px;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.syn-featured-title a {
+  color: var(--syn-text);
+  text-decoration: none;
+}
+
+.syn-featured-title a:hover {
+  color: var(--syn-green);
+}
+
+.syn-featured-snippet {
+  margin: 0 0 16px;
+  color: var(--syn-text-soft);
+  font-size: 0.98rem;
+}
+
+/* Status banner for Label / Search / Archive */
+.syn-status-banner {
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--syn-border);
+  border-left: 3px solid var(--syn-green);
+  border-radius: var(--syn-radius-md);
+  background: var(--syn-surface);
+}
+
+.syn-status-banner h1 {
+  margin: 0 0 4px;
+  color: var(--syn-text);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.syn-status-banner p {
+  margin: 0;
+  color: var(--syn-muted);
+  font-size: 0.9rem;
+}
+
+/* Post Feed Cards (Homepage / Archive / Search / Label) */
+.syn-posts-feed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.syn-post-card {
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-lg);
+  background: var(--syn-surface);
+  overflow: hidden;
+  transition: border-color var(--syn-motion-base) ease, transform var(--syn-motion-base) ease;
+}
+
+.syn-post-card:hover {
+  border-color: var(--syn-border-strong);
+  transform: translateY(-2px);
+}
+
+.syn-card-thumb {
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid var(--syn-border);
+  background: var(--syn-bg);
+}
+
+.syn-card-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.syn-card-body {
+  padding: clamp(18px, 2.5vw, 26px);
+}
+
+.syn-labels-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.syn-label-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--syn-border-strong);
+  border-radius: var(--syn-radius-pill);
+  background: var(--syn-green-deep);
+  color: var(--syn-green-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.syn-label-chip:hover {
+  background: var(--syn-green);
+  border-color: var(--syn-green);
+  color: var(--syn-bg);
+}
+
+.syn-card-title {
+  margin: 0 0 10px;
+  font-family: var(--syn-font-display);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+}
+
+.syn-card-title a {
+  color: var(--syn-text);
+  text-decoration: none;
+}
+
+.syn-card-title a:hover {
+  color: var(--syn-green);
+}
+
+.syn-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.78rem;
+}
+
+.syn-card-snippet {
+  margin: 0 0 16px;
+  color: var(--syn-text-soft);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.syn-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(32, 53, 40, 0.7);
+}
+
+/* Primary button */
+.syn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--syn-control-h);
+  padding: 10px 18px;
+  border: 1px solid var(--syn-green);
+  border-radius: var(--syn-radius-sm);
+  background: var(--syn-green);
+  color: var(--syn-bg);
+  font-family: var(--syn-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.syn-btn:hover {
+  background: var(--syn-green-soft);
+  border-color: var(--syn-green-soft);
+  color: var(--syn-bg);
+}
+
+.syn-btn-ghost {
+  background: transparent;
+  border-color: var(--syn-border-strong);
+  color: var(--syn-text);
+}
+
+.syn-btn-ghost:hover {
+  background: var(--syn-green-deep);
+  border-color: var(--syn-green);
+  color: var(--syn-green);
+}
+
+/* Single Post & Static Page Article Canvas */
+.syn-article {
+  padding: clamp(22px, 3.5vw, 40px);
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-lg);
+  background: var(--syn-surface);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+}
+
+.syn-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px;
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.76rem;
+}
+
+.syn-breadcrumb a {
+  color: var(--syn-muted);
+  text-decoration: none;
+}
+
+.syn-breadcrumb a:hover {
+  color: var(--syn-green);
+}
+
+.syn-article-title {
+  margin: 0 0 14px;
+  color: var(--syn-text);
+  font-family: var(--syn-font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.syn-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--syn-border);
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.8rem;
+}
+
+/* Article Table of Contents (progressive enhancement) */
+.syn-toc {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--syn-border);
+  border-left: 3px solid var(--syn-green);
+  border-radius: var(--syn-radius-md);
+  background: var(--syn-surface-raised);
+}
+
+.syn-toc-title {
+  margin: 0 0 10px;
+  color: var(--syn-green);
+  font-family: var(--syn-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.syn-toc-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.syn-toc-list a {
+  color: var(--syn-text-soft);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.syn-toc-list a:hover {
+  color: var(--syn-green);
+}
+
+.syn-toc-sub {
+  padding-inline-start: 14px;
+  font-size: 0.84rem;
+}
+
+.post-body {
+  max-width: var(--syn-measure);
+  color: var(--syn-text-soft);
+  font-family: var(--syn-font-body);
+  font-size: 1.03rem;
+  line-height: 1.82;
+  overflow-wrap: break-word;
+}
+
+.post-body > *:first-child {
+  margin-top: 0;
+}
+
+.post-body h2 {
+  margin: 2em 0 0.7em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--syn-border);
+  color: var(--syn-green);
+  font-family: var(--syn-font-display);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+}
+
+.post-body h3 {
+  margin: 1.6em 0 0.5em;
+  color: var(--syn-text);
+  font-family: var(--syn-font-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.post-body h4 {
+  margin: 1.4em 0 0.4em;
+  color: var(--syn-green-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.post-body p {
+  margin: 0 0 1.2em;
+}
+
+.post-body ul,
+.post-body ol {
+  margin: 0 0 1.25em;
+  padding-inline-start: 1.4em;
+}
+
+.post-body li {
+  margin-bottom: 0.45em;
+}
+
+.post-body strong {
+  color: var(--syn-text);
+  font-weight: 700;
+}
+
+.post-body blockquote {
+  margin: 1.5em 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--syn-green);
+  border-radius: 0 var(--syn-radius-sm) var(--syn-radius-sm) 0;
+  background: rgba(0, 240, 120, 0.06);
+  color: var(--syn-text);
+}
+
+.post-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.post-body code,
+.post-body kbd {
+  font-family: var(--syn-font-mono);
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--syn-border);
+  border-radius: 5px;
+  background: var(--syn-surface-raised);
+  color: var(--syn-green-soft);
+}
+
+.syn-code-wrap {
+  position: relative;
+  margin: 1.5em 0;
+}
+
+.post-body pre {
+  margin: 1.5em 0;
+  padding: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--syn-border);
+  border-left: 3px solid var(--syn-green);
+  border-radius: var(--syn-radius-md);
+  background: #030704;
+  color: var(--syn-green-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.syn-code-wrap pre {
+  margin: 0;
+  padding-top: 40px;
+}
+
+.post-body pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.syn-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--syn-border-strong);
+  border-radius: 6px;
+  background: var(--syn-surface-raised);
+  color: var(--syn-text-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.syn-copy-btn:hover {
+  border-color: var(--syn-green);
+  color: var(--syn-green);
+}
+
+/* Editorial Callouts */
+.syn-callout,
+.syn-note,
+.syn-warning {
+  margin: 1.5em 0;
+  padding: 16px 18px;
+  border: 1px solid var(--syn-border-strong);
+  border-left: 3px solid var(--syn-green);
+  border-radius: var(--syn-radius-sm);
+  background: var(--syn-surface-raised);
+}
+
+.syn-warning {
+  border-left-color: var(--syn-warning);
+}
+
+/* Tables */
+.post-body table {
+  width: 100%;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.post-body th,
+.post-body td {
+  padding: 10px 14px;
+  border: 1px solid var(--syn-border);
+  text-align: start;
+}
+
+.post-body th {
+  background: var(--syn-surface-soft);
+  color: var(--syn-green-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.post-body img {
+  border-radius: var(--syn-radius-md);
+  border: 1px solid var(--syn-border);
+  margin-block: 1em;
+}
+
+.post-body hr {
+  border: 0;
+  border-top: 1px solid var(--syn-border);
+  margin: 2em 0;
+}
+
+/* Post Footer & Share */
+.syn-article-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--syn-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.syn-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.syn-share-label {
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.78rem;
+  margin-inline-end: 6px;
+}
+
+.syn-share-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-sm);
+  background: var(--syn-surface-raised);
+  color: var(--syn-text-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.syn-share-link:hover {
+  border-color: var(--syn-green);
+  color: var(--syn-green);
+}
+
+/* Comments Section */
+.syn-comments-card {
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-lg);
+  background: var(--syn-surface);
+}
+
+.syn-comments-card h3 {
+  margin: 0 0 16px;
+  color: var(--syn-green);
+  font-family: var(--syn-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.comment-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comment-item {
+  padding: 14px 16px;
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-md);
+  background: var(--syn-surface-raised);
+}
+
+.comment-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.comment-author {
+  color: var(--syn-text);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.comment-author a {
+  color: var(--syn-green-soft);
+  text-decoration: none;
+}
+
+.comment-time {
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.74rem;
+}
+
+.comment-body {
+  color: var(--syn-text-soft);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.comment-footer {
+  margin-top: 10px;
+}
+
+.comment-footer a {
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.74rem;
+}
+
+.comment-form iframe {
+  width: 100%;
+  min-height: 240px;
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-md);
+  background: var(--syn-surface-raised);
+}
+
+/* Pagination */
+.blog-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.blog-pager a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--syn-control-h);
+  padding: 10px 18px;
+  border: 1px solid var(--syn-border-strong);
+  border-radius: var(--syn-radius-sm);
+  background: var(--syn-surface);
+  color: var(--syn-text);
+  font-family: var(--syn-font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.blog-pager a:hover {
+  border-color: var(--syn-green);
+  background: var(--syn-green-deep);
+  color: var(--syn-green);
+}
+
+/* Popular Posts */
+.syn-popular-section {
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-lg);
+  background: var(--syn-surface);
+}
+
+.syn-popular-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.syn-popular-item {
+  padding: 14px;
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-md);
+  background: var(--syn-surface-raised);
+}
+
+.syn-popular-item a {
+  color: var(--syn-text);
+  font-weight: 650;
+  font-size: 0.94rem;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.syn-popular-item a:hover {
+  color: var(--syn-green);
+}
+
+/* Sidebar Widgets */
+.syn-sidebar-col .widget {
+  padding: 20px;
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-lg);
+  background: var(--syn-surface);
+}
+
+.syn-sidebar-col .widget .title {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--syn-border);
+  color: var(--syn-green);
+  font-family: var(--syn-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.syn-sidebar-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Label Widget */
+.widget.Label ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.widget.Label li a,
+.widget.Label .label-size a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-pill);
+  background: var(--syn-surface-raised);
+  color: var(--syn-text-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.widget.Label li a:hover,
+.widget.Label .label-size a:hover {
+  border-color: var(--syn-green);
+  background: var(--syn-green-deep);
+  color: var(--syn-green);
+}
+
+.widget.Label .label-count {
+  color: var(--syn-muted);
+  font-size: 0.7rem;
+}
+
+/* Archive Widget */
+.widget.BlogArchive li {
+  margin-bottom: 6px;
+}
+
+.widget.BlogArchive a {
+  color: var(--syn-text-soft);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.widget.BlogArchive a:hover {
+  color: var(--syn-green);
+}
+
+.widget.BlogArchive .post-count {
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.76rem;
+}
+
+/* Profile Widget */
+.widget.Profile .profile-info {
+  color: var(--syn-text-soft);
+  font-size: 0.9rem;
+}
+
+.widget.Profile .profile-img {
+  border-radius: 50%;
+  border: 2px solid var(--syn-border-strong);
+  margin-bottom: 10px;
+}
+
+.widget.Profile .profile-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 8px;
+  color: var(--syn-green-soft);
+  font-family: var(--syn-font-mono);
+  font-size: 0.78rem;
+}
+
+/* ReportAbuse Widget */
+.widget.ReportAbuse {
+  padding: 14px 20px;
+}
+
+.widget.ReportAbuse a {
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.76rem;
+}
+
+/* Feed Links */
+.syn-feed-links {
+  margin-top: 20px;
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.78rem;
+}
+
+/* Empty & Error 404 State */
+.syn-empty-state {
+  padding: clamp(28px, 4vw, 44px);
+  border: 1px solid var(--syn-border);
+  border-radius: var(--syn-radius-lg);
+  background: var(--syn-surface);
+  text-align: center;
+}
+
+.syn-empty-code {
+  margin: 0 0 8px;
+  color: var(--syn-green);
+  font-family: var(--syn-font-mono);
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.syn-empty-state h1,
+.syn-empty-state h2 {
+  margin: 0 0 10px;
+  color: var(--syn-text);
+  font-size: 1.5rem;
+}
+
+.syn-empty-state p {
+  margin: 0 auto 20px;
+  max-width: 48ch;
+  color: var(--syn-text-soft);
+}
+
+/* Footer */
+.syn-footer {
+  border-top: 1px solid var(--syn-border);
+  background: var(--syn-surface);
+  padding-block: 40px 28px;
+}
+
+.syn-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.syn-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.syn-footer-brand svg {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+}
+
+.syn-footer-brand strong {
+  color: var(--syn-text);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.syn-footer-copy {
+  margin: 0;
+  color: var(--syn-muted);
+  font-size: 0.9rem;
+  max-width: 40ch;
+}
+
+.syn-footer-heading {
+  margin: 0 0 12px;
+  color: var(--syn-green);
+  font-family: var(--syn-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.syn-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.syn-footer-links a {
+  color: var(--syn-text-soft);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.syn-footer-links a:hover {
+  color: var(--syn-green);
+}
+
+.syn-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--syn-border);
+  color: var(--syn-muted);
+  font-family: var(--syn-font-mono);
+  font-size: 0.76rem;
+}
+
+.widget.Attribution {
+  color: var(--syn-muted);
+  font-size: 0.76rem;
+}
+
+.widget.Attribution a {
+  color: var(--syn-green-soft);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .syn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .syn-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .syn-header-top {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  /* Keep the long Blogger description from overflowing the mobile header. */
+  .syn-brand-group {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .syn-brand-group > .widget.Header,
+  .syn-brand-group > .widget.Header .header-inner {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .syn-site-tagline {
+    max-width: calc(100vw - 92px);
+    white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    font-size: 0.64rem;
+  }
+
+  .syn-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .syn-search-form {
+    flex: 1 1 auto;
+  }
+
+  .syn-search-input {
+    width: 100%;
+  }
+
+  .syn-menu-toggle {
+    display: inline-flex;
+  }
+
+  .syn-nav-bar {
+    display: none;
+  }
+
+  .syn-nav-bar.is-open {
+    display: block;
+  }
+
+  .syn-nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .syn-nav-list a {
+    min-height: var(--syn-control-h);
+  }
+
+  .syn-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+  ]]></b:skin>
+</head>
+
+<body>
+  <!-- Canonical SYN DNA Emblem Definition (from brand/logo/syn-mark.svg) -->
+  <svg aria-hidden='true' class='syn-svg-defs' xmlns='http://www.w3.org/2000/svg'>
+    <defs>
+      <radialGradient cx='50%' cy='42%' id='synBadge' r='65%'>
+        <stop offset='0' stop-color='#0B2419'/>
+        <stop offset='1' stop-color='#050807'/>
+      </radialGradient>
+      <linearGradient id='synHelix' x1='0' x2='1' y1='0' y2='1'>
+        <stop offset='0' stop-color='#A6FFD7'/>
+        <stop offset='.48' stop-color='#00E58A'/>
+        <stop offset='1' stop-color='#008878'/>
+      </linearGradient>
+    </defs>
+    <symbol id='syn-dna-mark' viewBox='0 0 512 512'>
+      <circle cx='256' cy='256' fill='url(#synBadge)' r='238' stroke='#00E58A' stroke-width='5'/>
+      <circle cx='256' cy='256' fill='none' r='218' stroke='#008878' stroke-opacity='.55' stroke-width='2'/>
+      <circle cx='256' cy='256' fill='none' r='201' stroke='#00E58A' stroke-dasharray='3 11' stroke-opacity='.2' stroke-width='1.5'/>
+      <g fill='none' stroke='url(#synHelix)' stroke-linecap='round' stroke-width='13'>
+        <path d='M170 91 C390 145 122 190 342 256 C122 322 390 367 170 421'/>
+        <path d='M342 91 C122 145 390 190 170 256 C390 322 122 367 342 421'/>
+      </g>
+      <g fill='none' stroke='#008878' stroke-linecap='round' stroke-width='8'>
+        <path d='M190 101 L322 101'/>
+        <path d='M151 159 L361 159'/>
+        <path d='M151 207 L361 207'/>
+        <path d='M170 256 L342 256'/>
+        <path d='M151 305 L361 305'/>
+        <path d='M151 353 L361 353'/>
+        <path d='M190 411 L322 411'/>
+      </g>
+      <g fill='#A6FFD7'>
+        <circle cx='256' cy='101' r='7'/>
+        <circle cx='256' cy='159' r='6'/>
+        <circle cx='256' cy='207' r='6'/>
+        <circle cx='256' cy='256' r='7'/>
+        <circle cx='256' cy='305' r='6'/>
+        <circle cx='256' cy='353' r='6'/>
+        <circle cx='256' cy='411' r='7'/>
+      </g>
+    </symbol>
+  </svg>
+
+  <a class='syn-skip-link' href='#main-content'>Skip to content</a>
+
+  <!-- Header -->
+  <header class='syn-header' role='banner'>
+    <div class='syn-container'>
+      <div class='syn-header-top'>
+        <div class='syn-brand-group'>
+          <a aria-label='SYN AI Web Wise Home' class='syn-brand-mark' expr:href='data:blog.homepageUrl'>
+            <svg aria-hidden='true' viewBox='0 0 512 512'>
+              <use href='#syn-dna-mark'/>
+            </svg>
+          </a>
+          <b:section class='syn-header-section' id='header' name='Header' showaddelement='false'>
+            <b:widget id='Header1' locked='true' title='Syn AI Web Wise (Header)' type='Header' visible='true'>
+              <b:includable id='main' var='this'>
+                <b:if cond='data:view.isHomepage'>
+                  <h1 class='syn-site-title'>
+                    <a expr:href='data:blog.homepageUrl'><data:title/></a>
+                  </h1>
+                <b:else/>
+                  <div class='syn-site-title'>
+                    <a expr:href='data:blog.homepageUrl'><data:title/></a>
+                  </div>
+                </b:if>
+                <b:if cond='data:description'>
+                  <p class='syn-site-tagline'><data:description/></p>
+                <b:else/>
+                  <p class='syn-site-tagline'>SYN — Think Beyond · Editorial Lab</p>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+
+        <div class='syn-header-actions'>
+          <b:section id='search_top' name='Search (Top)' showaddelement='false'>
+            <b:widget id='BlogSearch1' locked='true' title='Search This Blog' type='BlogSearch' visible='true'>
+              <b:includable id='main'>
+                <form class='syn-search-form' expr:action='data:blog.searchUrl' method='get' role='search'>
+                  <label class='sr-only' expr:for='data:widget.instanceId + &quot;-q&quot;'>Search articles</label>
+                  <input autocomplete='off' class='syn-search-input' expr:id='data:widget.instanceId + &quot;-q&quot;' expr:value='data:view.isSearch ? data:view.search.query : &quot;&quot;' name='q' placeholder='Search guides...' type='search'/>
+                  <button class='syn-search-submit' type='submit'>Go</button>
+                </form>
+              </b:includable>
+            </b:widget>
+          </b:section>
+
+          <button aria-controls='syn-primary-nav' aria-expanded='false' class='syn-menu-toggle' id='syn-menu-toggle' type='button'>
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Navigation (SYN-252 controlled architecture) -->
+    <nav aria-label='Primary navigation' class='syn-nav-bar' id='syn-primary-nav'>
+      <div class='syn-container'>
+        <ul class='syn-nav-list'>
+          <li><a expr:class='data:view.isHomepage ? &quot;is-active&quot; : &quot;&quot;' expr:href='data:blog.homepageUrl'>Home</a></li>
+          <li><a expr:class='data:view.isLabelSearch and data:view.search.label == &quot;Smart Fixes&quot; ? &quot;is-active&quot; : &quot;&quot;' expr:href='data:blog.homepageUrl + &quot;search/label/Smart%20Fixes&quot;'>Smart Fixes</a></li>
+          <li><a expr:class='data:view.isLabelSearch and data:view.search.label == &quot;AI Made Useful&quot; ? &quot;is-active&quot; : &quot;&quot;' expr:href='data:blog.homepageUrl + &quot;search/label/AI%20Made%20Useful&quot;'>AI Made Useful</a></li>
+          <li><a expr:class='data:view.isLabelSearch and data:view.search.label == &quot;Free &amp; Better&quot; ? &quot;is-active&quot; : &quot;&quot;' expr:href='data:blog.homepageUrl + &quot;search/label/Free%20%26%20Better&quot;'>Free &amp; Better</a></li>
+          <li><a expr:class='data:view.isLabelSearch and data:view.search.label == &quot;Work Smarter&quot; ? &quot;is-active&quot; : &quot;&quot;' expr:href='data:blog.homepageUrl + &quot;search/label/Work%20Smarter&quot;'>Work Smarter</a></li>
+          <li><a expr:class='data:view.isLabelSearch and data:view.search.label == &quot;Tested &amp; Compared&quot; ? &quot;is-active&quot; : &quot;&quot;' expr:href='data:blog.homepageUrl + &quot;search/label/Tested%20%26%20Compared&quot;'>Tested &amp; Compared</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Preserved Blogger PageList Section -->
+    <div class='syn-pagelist-wrap'>
+      <div class='syn-container'>
+        <b:section class='clearboth' id='page_list_top' name='Page List (Top)' showaddelement='false'>
+          <b:widget cond='!data:view.isPost' id='PageList1' locked='true' title='' type='PageList' visible='false'>
+            <b:includable id='main'>
+              <b:if cond='data:links'>
+                <ul>
+                  <b:loop values='data:links' var='link'>
+                    <li expr:class='data:link.isCurrentPage ? &quot;selected&quot; : &quot;&quot;'>
+                      <a expr:href='data:link.href'><data:link.title/></a>
+                    </li>
+                  </b:loop>
+                </ul>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class='syn-main-wrap'>
+    <div class='syn-container'>
+      <!-- Preserved AdSense Zone (non-intrusive, disabled by default matching backup) -->
+      <b:section ads='true' class='vertical-ad-container syn-ads-zone' id='ads' name='Ads' showaddelement='false'>
+        <b:widget id='AdSense1' locked='true' title='' type='AdSense' visible='false'>
+          <b:includable id='main'>
+            <div class='widget-content'>
+              <data:adCode/>
+            </div>
+          </b:includable>
+        </b:widget>
+        <b:widget id='AdSense2' locked='true' title='' type='AdSense' visible='false'>
+          <b:includable id='main'>
+            <div class='widget-content'>
+              <data:adCode/>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <div class='syn-grid'>
+        <main class='syn-content-col' id='main-content' role='main'>
+          <!-- Homepage Editorial Intro -->
+          <b:if cond='data:view.isHomepage'>
+            <section class='syn-hero-strip' aria-label='Publication overview'>
+              <p class='syn-eyebrow'>SYN AI Web Wise</p>
+              <p class='syn-hero-title'>Practical guides for AI, smart fixes, and verifiable free tools.</p>
+              <p class='syn-hero-desc'>Step-by-step tutorials, developer workflows, and honest reviews—tested with clear limits, privacy notes, and official references.</p>
+            </section>
+          </b:if>
+
+          <b:section class='main' id='page_body' name='Page Body' showaddelement='false'>
+            <!-- Featured Post (Homepage only) -->
+            <b:widget cond='data:view.isHomepage' id='FeaturedPost1' locked='true' title='Featured Guide' type='FeaturedPost' visible='true'>
+              <b:includable id='main' var='this'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='syn-featured-card'>
+                    <div class='syn-featured-inner'>
+                      <b:if cond='data:post.featuredImage'>
+                        <a class='syn-featured-media' expr:href='data:post.url'>
+                          <img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='eager'/>
+                        </a>
+                      </b:if>
+                      <div class='syn-featured-body'>
+                        <p class='syn-eyebrow'>Featured</p>
+                        <h2 class='syn-featured-title'>
+                          <a expr:href='data:post.url'><data:post.title/></a>
+                        </h2>
+                        <b:if cond='data:post.snippets.short'>
+                          <p class='syn-featured-snippet'><data:post.snippets.short/></p>
+                        </b:if>
+                        <a class='syn-btn' expr:href='data:post.url'>Read featured guide</a>
+                      </div>
+                    </div>
+                  </article>
+                </b:loop>
+              </b:includable>
+            </b:widget>
+
+            <!-- Primary Blog Widget (Homepage, Archive, Search, Label, Post, Page, Error) -->
+            <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' visible='true'>
+              <b:includable id='main' var='this'>
+                <b:if cond='data:view.isError'>
+                  <div class='syn-empty-state'>
+                    <p class='syn-empty-code'>404</p>
+                    <h1>Page not found</h1>
+                    <p>The page you requested may have moved or no longer exists. Return to the homepage or search our guides.</p>
+                    <a class='syn-btn' expr:href='data:blog.homepageUrl'>Back to Home</a>
+                  </div>
+                <b:else/>
+                  <!-- Context Banner for Archive / Label / Search -->
+                  <b:if cond='data:view.isLabelSearch'>
+                    <div class='syn-status-banner'>
+                      <h1>Category: <data:view.search.label/></h1>
+                      <p>Articles filed under this topic on <data:blog.title/>.</p>
+                    </div>
+                  <b:elseif cond='data:view.isSearch'/>
+                    <div class='syn-status-banner'>
+                      <h1>Search: <data:view.search.query/></h1>
+                      <p>Matching articles and practical guides.</p>
+                    </div>
+                  <b:elseif cond='data:view.isArchive'/>
+                    <div class='syn-status-banner'>
+                      <h1>Archive: <data:blog.pageName/></h1>
+                      <p>Browse published posts from this period.</p>
+                    </div>
+                  </b:if>
+
+                  <!-- Single Post or Static Page -->
+                  <b:if cond='data:view.isSingleItem'>
+                    <b:loop values='data:posts' var='post'>
+                      <b:include data='post' name='synSingleItem'/>
+                    </b:loop>
+                  <b:else/>
+                    <!-- Post Listing / Empty Search State -->
+                    <b:if cond='data:posts.empty'>
+                      <div class='syn-empty-state'>
+                        <h2>No matching posts found</h2>
+                        <p>Try a broader keyword or browse one of the six main categories in the navigation bar.</p>
+                        <a class='syn-btn syn-btn-ghost' expr:href='data:blog.homepageUrl'>Browse all articles</a>
+                      </div>
+                    <b:else/>
+                      <div class='syn-posts-feed'>
+                        <b:loop values='data:posts' var='post'>
+                          <b:include data='post' name='synPostCard'/>
+                        </b:loop>
+                      </div>
+                    </b:if>
+
+                    <b:include name='nextprev'/>
+                  </b:if>
+
+                  <b:include name='feedLinks'/>
+                </b:if>
+              </b:includable>
+
+              <!-- Post Card for Homepage / Archive / Label / Search -->
+              <b:includable id='synPostCard' var='post'>
+                <article class='syn-post-card'>
+                  <b:if cond='data:post.featuredImage'>
+                    <a class='syn-card-thumb' expr:href='data:post.url'>
+                      <img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+                    </a>
+                  </b:if>
+                  <div class='syn-card-body'>
+                    <b:if cond='data:post.labels'>
+                      <div class='syn-labels-row'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='syn-label-chip' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+                    <h2 class='syn-card-title'>
+                      <a expr:href='data:post.url'><data:post.title/></a>
+                    </h2>
+                    <div class='syn-meta-row'>
+                      <span><data:post.author.name/></span>
+                      <span aria-hidden='true'>·</span>
+                      <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                      <b:if cond='data:post.allowComments'>
+                        <span aria-hidden='true'>·</span>
+                        <a expr:href='data:post.url + &quot;#comments&quot;'><data:post.numberOfComments/> comments</a>
+                      </b:if>
+                    </div>
+                    <p class='syn-card-snippet'>
+                      <b:if cond='data:post.snippets.long'>
+                        <data:post.snippets.long/>
+                      <b:else/>
+                        <data:post.snippets.short/>
+                      </b:if>
+                    </p>
+                    <div class='syn-card-footer'>
+                      <a class='syn-btn syn-btn-ghost' expr:href='data:post.url'>Read article</a>
+                    </div>
+                  </div>
+                </article>
+              </b:includable>
+
+              <!-- Single Post & Static Page View -->
+              <b:includable id='synSingleItem' var='post'>
+                <article expr:class='data:view.isPage ? &quot;syn-article syn-static-page&quot; : &quot;syn-article&quot;' expr:id='&quot;post-&quot; + data:post.id'>
+                  <nav aria-label='Breadcrumb' class='syn-breadcrumb'>
+                    <a expr:href='data:blog.homepageUrl'>Home</a>
+                    <span aria-hidden='true'>/</span>
+                    <b:if cond='data:view.isPost and data:post.labels.first'>
+                      <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                      <span aria-hidden='true'>/</span>
+                    </b:if>
+                    <span><data:post.title/></span>
+                  </nav>
+
+                  <b:if cond='data:view.isPost and data:post.labels'>
+                    <div class='syn-labels-row'>
+                      <b:loop values='data:post.labels' var='label'>
+                        <a class='syn-label-chip' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                      </b:loop>
+                    </div>
+                  </b:if>
+
+                  <h1 class='syn-article-title'><data:post.title/></h1>
+
+                  <b:if cond='data:view.isPost'>
+                    <div class='syn-article-meta'>
+                      <span>By <data:post.author.name/></span>
+                      <span aria-hidden='true'>·</span>
+                      <time expr:datetime='data:post.date.iso8601'>Published <data:post.date/></time>
+                      <b:if cond='data:post.lastUpdated'>
+                        <span aria-hidden='true'>·</span>
+                        <span>Updated <data:post.lastUpdated/></span>
+                      </b:if>
+                    </div>
+                  </b:if>
+
+                  <b:if cond='data:view.isPost'>
+                    <nav aria-label='On this page' class='syn-toc' hidden='hidden' id='syn-toc'>
+                      <p class='syn-toc-title'>On this page</p>
+                      <ol class='syn-toc-list' id='syn-toc-list'></ol>
+                    </nav>
+                  </b:if>
+
+                  <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id'>
+                    <data:post.body/>
+                  </div>
+
+                  <b:if cond='data:view.isPost'>
+                    <!-- Inline Ad Hook (only renders if AdSense is enabled in Blogger) -->
+                    <b:if cond='data:post.includeAd'>
+                      <div class='inline-ad'>
+                        <b:include data='post' name='inlineAd'/>
+                      </div>
+                    </b:if>
+
+                    <footer class='syn-article-footer'>
+                      <b:if cond='data:post.labels'>
+                        <div class='syn-labels-row'>
+                          <b:loop values='data:post.labels' var='label'>
+                            <a class='syn-label-chip' expr:href='data:label.url' rel='tag'>#<data:label.name/></a>
+                          </b:loop>
+                        </div>
+                      </b:if>
+                      <div class='syn-share-row'>
+                        <span class='syn-share-label'>Share:</span>
+                        <a class='syn-share-link' expr:href='&quot;https://x.com/intent/tweet?text=&quot; + data:post.title.urlEscaped + &quot;&amp;url=&quot; + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
+                        <a class='syn-share-link' expr:href='&quot;https://www.linkedin.com/sharing/share-offsite/?url=&quot; + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>LinkedIn</a>
+                        <a class='syn-share-link' expr:href='&quot;https://wa.me/?text=&quot; + data:post.title.urlEscaped + &quot;%20&quot; + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
+                      </div>
+                    </footer>
+                  </b:if>
+                </article>
+
+                <b:if cond='data:view.isPost'>
+                  <b:include name='nextprev'/>
+                  <b:if cond='data:post.allowComments'>
+                    <b:include data='post' name='synComments'/>
+                  </b:if>
+                </b:if>
+              </b:includable>
+
+              <!-- Blogger Native Comments -->
+              <b:includable id='synComments' var='post'>
+                <section class='syn-comments-card' id='comments'>
+                  <h3>Comments (<data:post.numberOfComments/>)</h3>
+                  <b:if cond='data:post.comments'>
+                    <ol class='comment-list'>
+                      <b:loop values='data:post.comments' var='comment'>
+                        <li class='comment-item' expr:id='&quot;c&quot; + data:comment.id'>
+                          <div class='comment-header'>
+                            <span class='comment-author'>
+                              <b:if cond='data:comment.authorUrl'>
+                                <a expr:href='data:comment.authorUrl' rel='nofollow ugc'><data:comment.author/></a>
+                              <b:else/>
+                                <data:comment.author/>
+                              </b:if>
+                            </span>
+                            <span class='comment-time'><data:comment.timestamp/></span>
+                          </div>
+                          <div class='comment-body'>
+                            <data:comment.body/>
+                          </div>
+                          <b:if cond='data:comment.deleteUrl'>
+                            <div class='comment-footer'>
+                              <a expr:href='data:comment.deleteUrl' rel='nofollow'>Delete</a>
+                            </div>
+                          </b:if>
+                        </li>
+                      </b:loop>
+                    </ol>
+                  </b:if>
+
+                  <b:if cond='data:post.embedCommentForm'>
+                    <div class='comment-form'>
+                      <b:if cond='data:post.commentFormIframeSrc'>
+                        <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:src='data:post.commentFormIframeSrc' frameborder='0' height='260' id='comment-editor' name='comment-editor' title='Comment form' width='100%'/>
+                      </b:if>
+                      <data:post.cmtfpIframe/>
+                    </div>
+                  <b:elseif cond='data:post.addCommentUrl'/>
+                    <a class='syn-btn syn-btn-ghost' expr:href='data:post.addCommentUrl'>Post a comment</a>
+                  </b:if>
+                </section>
+              </b:includable>
+
+              <!-- Inline AdSense -->
+              <b:includable id='inlineAd' var='post'>
+                <div class='syn-inline-ad-slot'>
+                  <b:if cond='data:blog.adsenseClientId'>
+                    <ins class='adsbygoogle' data-ad-format='auto' data-full-width-responsive='true' expr:data-ad-client='data:blog.adsenseClientId' style='display:block'/>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                  </b:if>
+                </div>
+              </b:includable>
+
+              <!-- Pagination -->
+              <b:includable id='nextprev'>
+                <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+                  <nav aria-label='Pagination' class='blog-pager' id='blog-pager'>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl'>← Newer</a>
+                    </b:if>
+                    <a class='home-link' expr:href='data:blog.homepageUrl'>Home</a>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='blog-pager-older-link' expr:href='data:olderPageUrl'>Older →</a>
+                    </b:if>
+                  </nav>
+                </b:if>
+              </b:includable>
+
+              <!-- Feed Links -->
+              <b:includable id='feedLinks'>
+                <div class='syn-feed-links'>
+                  <span>Subscribe: </span>
+                  <a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;' type='application/atom+xml'>Atom Feed</a>
+                  <span aria-hidden='true'> · </span>
+                  <a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default?alt=rss&quot;' type='application/rss+xml'>RSS Feed</a>
+                </div>
+              </b:includable>
+            </b:widget>
+
+            <!-- Popular / Related Reading on Single Items -->
+            <b:widget cond='data:view.isSingleItem and data:posts any (p => p.id != data:view.postId)' id='PopularPosts1' locked='true' title='More from Web Wise' type='PopularPosts' visible='true'>
+              <b:includable id='main' var='this'>
+                <section aria-label='Popular posts' class='syn-popular-section'>
+                  <h2 class='syn-footer-heading'><data:title/></h2>
+                  <div class='syn-popular-grid'>
+                    <b:loop values='data:posts' var='post'>
+                      <b:if cond='data:post.id != data:view.postId'>
+                        <div class='syn-popular-item'>
+                          <a expr:href='data:post.url'><data:post.title/></a>
+                        </div>
+                      </b:if>
+                    </b:loop>
+                  </div>
+                </section>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </main>
+
+        <!-- Sidebar -->
+        <aside aria-label='Sidebar' class='syn-sidebar-col'>
+          <b:section class='sidebar_top' id='sidebar_top' name='Sidebar (Top)'>
+            <b:widget id='Profile1' locked='true' title='About Web Wise' type='Profile' visible='true'>
+              <b:includable id='main' var='this'>
+                <h2 class='title'><data:title/></h2>
+                <div class='profile-info'>
+                  <b:if cond='data:photo.url'>
+                    <img alt='Author portrait' class='profile-img' expr:height='data:photo.height' expr:src='data:photo.url' expr:width='data:photo.width'/>
+                  </b:if>
+                  <p><b:if cond='data:aboutme'><data:aboutme/><b:else/>Practical AI workflows, smart fixes, and verified free tools published by Synergy AI (SYN).</b:if></p>
+                  <b:if cond='data:userUrl'>
+                    <a class='profile-link' expr:href='data:userUrl' rel='author'>View profile →</a>
+                  </b:if>
+                </div>
+              </b:includable>
+            </b:widget>
+          </b:section>
+
+          <b:section class='sidebar_bottom' id='sidebar_bottom' name='Sidebar (Bottom)' preferred='yes'>
+            <b:widget id='Label1' locked='false' title='Categories' type='Label' visible='true'>
+              <b:includable id='main' var='this'>
+                <h2 class='title'><data:title/></h2>
+                <ul>
+                  <b:loop values='data:labels' var='label'>
+                    <li>
+                      <a expr:href='data:label.url'>
+                        <data:label.name/>
+                        <b:if cond='data:this.showFreqNumbers'>
+                          <span class='label-count'>(<data:label.count/>)</span>
+                        </b:if>
+                      </a>
+                    </li>
+                  </b:loop>
+                </ul>
+              </b:includable>
+            </b:widget>
+
+            <b:widget id='BlogArchive1' locked='false' title='Archive' type='BlogArchive' visible='true'>
+              <b:includable id='main' var='this'>
+                <h2 class='title'><data:title/></h2>
+                <b:if cond='data:data'>
+                  <ul>
+                    <b:loop values='data:data' var='i'>
+                      <li>
+                        <a expr:href='data:i.url'><data:i.name/></a>
+                        <span class='post-count'> (<data:i.post-count/>)</span>
+                      </li>
+                    </b:loop>
+                  </ul>
+                <b:else/>
+                  <p class='syn-footer-copy'>Archive entries appear automatically as posts are published.</p>
+                </b:if>
+              </b:includable>
+            </b:widget>
+
+            <b:widget id='ReportAbuse1' locked='true' title='' type='ReportAbuse' visible='true'>
+              <b:includable id='main'>
+                <a class='report_abuse' expr:href='data:abuseUrl' rel='noopener noreferrer' target='_blank'>Report Abuse</a>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class='syn-footer' role='contentinfo'>
+    <div class='syn-container'>
+      <div class='syn-footer-grid'>
+        <div>
+          <div class='syn-footer-brand'>
+            <svg aria-hidden='true' viewBox='0 0 512 512'>
+              <use href='#syn-dna-mark'/>
+            </svg>
+            <strong>SYN AI Web Wise</strong>
+          </div>
+          <p class='syn-footer-copy'>An editorial publication by Synergy AI (SYN). Practical AI guides, smart fixes, free tools, and developer references.</p>
+        </div>
+
+        <div>
+          <h2 class='syn-footer-heading'>Categories</h2>
+          <ul class='syn-footer-links'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Smart%20Fixes&quot;'>Smart Fixes</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/AI%20Made%20Useful&quot;'>AI Made Useful</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Free%20%26%20Better&quot;'>Free &amp; Better</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Work%20Smarter&quot;'>Work Smarter</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Tested%20%26%20Compared&quot;'>Tested &amp; Compared</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class='syn-footer-heading'>Publication</h2>
+          <ul class='syn-footer-links'>
+            <li><a href='https://synai.loc.cc/' rel='noopener noreferrer'>Official Website (SYN)</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/disclaimer.html&quot;'>Disclaimer</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;p/editorial-standards.html&quot;'>Editorial Standards</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class='syn-footer-bottom'>
+        <span>&#169; Synergy AI (SYN) · <a href='mailto:hello@synai.loc.cc'>hello@synai.loc.cc</a> · <a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;'>Atom Feed</a></span>
+        <b:section class='footer' id='footer' name='Footer' showaddelement='false' tag='div'>
+          <b:widget id='Attribution1' locked='true' title='' type='Attribution' visible='true'>
+            <b:includable id='main'>
+              <span>Powered by <a href='https://www.blogger.com' rel='noopener noreferrer' target='_blank'>Blogger</a></span>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Progressive Enhancement JS (mobile menu + code copy buttons) -->
+  <script type='text/javascript'>//<![CDATA[
+  (function () {
+    var toggle = document.getElementById('syn-menu-toggle');
+    var nav = document.getElementById('syn-primary-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      });
+    }
+
+    var tocNav = document.getElementById('syn-toc');
+    var tocList = document.getElementById('syn-toc-list');
+    var body = document.querySelector('.post-body');
+    if (tocNav && tocList && body) {
+      var headings = body.querySelectorAll('h2, h3');
+      if (headings.length >= 2) {
+        for (var h = 0; h < headings.length; h++) {
+          var el = headings[h];
+          if (!el.id) {
+            var slug = (el.textContent || 'section').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            el.id = slug ? (slug + '-' + h) : ('section-' + h);
+          }
+          var li = document.createElement('li');
+          if (el.tagName.toLowerCase() === 'h3') {
+            li.className = 'syn-toc-sub';
+          }
+          var a = document.createElement('a');
+          a.href = '#' + el.id;
+          a.textContent = el.textContent;
+          li.appendChild(a);
+          tocList.appendChild(li);
+        }
+        tocNav.removeAttribute('hidden');
+      }
+    }
+
+    var blocks = document.querySelectorAll('.post-body pre');
+    for (var i = 0; i < blocks.length; i++) {
+      (function (pre) {
+        if (pre.parentNode && pre.parentNode.classList && pre.parentNode.classList.contains('syn-code-wrap')) {
+          return;
+        }
+        var wrap = document.createElement('div');
+        wrap.className = 'syn-code-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'syn-copy-btn';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy code snippet');
+        btn.addEventListener('click', function () {
+          var text = pre.innerText || pre.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = 'Copied';
+              setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+            });
+          }
+        });
+        wrap.appendChild(btn);
+      })(blocks[i]);
+    }
+  })();
+  //]]></script>
+</body>
+</html>
