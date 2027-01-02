@@ -1,14 +1,17 @@
 # Main Website — synai.loc.cc
 
-**Branch:** `website` in `georgesmaks/synai`  
-**Hosting target:** Cloudflare Workers + Static Assets (Free-first)  
+**Repository:** `georgesmaks/blogger-main-personal-3-sites`  
+**Branch:** `website`  
+**Hosting target:** Cloudflare Workers Static Assets (Free-first)  
 **Worker name:** `synai-main`  
 **Canonical host:** https://synai.loc.cc/
 
 ## Scope
+
 The main Synergy AI website is a distinct parent-brand home. It is not the Blogger blog and not the personal profile site at `syn.is-an.ai`.
 
 ## Information architecture
+
 - Home / brand introduction
 - Approach / meaning of Synergy
 - What we do / practical AI, connected workflows and simple solutions
@@ -16,50 +19,36 @@ The main Synergy AI website is a distinct parent-brand home. It is not the Blogg
 - Journal / links to SYN AI Web Wise at `https://blog.synai.loc.cc/`
 - Contact / clear next step through the journal until a dedicated contact channel is approved
 
-## Build and deploy
-The root `wrangler.jsonc` deploys the `website/` directory as Cloudflare Worker static assets.
+## Deployment
 
-Before deployment, copy the canonical shared tokens into the static asset directory:
-
-```sh
-cp brand/tokens.css website/tokens.css
-npx wrangler deploy
-```
-
-No framework or paid dependency is required. Use the Cloudflare account that owns `synai.loc.cc`.
+- Cloudflare's official `cf` CLI is installed as a project development dependency in `package.json`.
+- GitHub Actions is the only deployment environment; no CLI installation or login is required on Windows.
+- Workflow: `.github/workflows/deploy-main-site.yml`.
+- Trigger: pushes to the `website` branch that change `website/**`, or manual workflow dispatch.
+- The workflow runs from this directory, validates with `npx cf deploy . --dry-run`, then deploys the static assets using `npx cf deploy .`.
+- The package name `synai-main` is the Worker name used for this assets-only deployment.
+- GitHub repository secrets required: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- No Wrangler configuration or Wrangler commands are used.
+- The production custom domain is intentionally not attached by this workflow. Verify the Worker preview on `workers.dev` and approve the production cutover separately.
 
 ## Motion and responsive behavior
-- The hero DNA emblem uses a slow, restrained float and glow; orbit rings drift subtly.
+
+- The hero artwork is static; decorative movement is restrained.
 - All decorative animation is disabled under `prefers-reduced-motion: reduce`.
 - Mobile navigation is a compact menu; the hero copy, action links and emblem reflow into a single-column layout at phone widths.
-- Main-site mobile overflow corrections were added after local preview inspection.
 
 ## SEO and QA
+
 - Canonical URL, description and Open Graph metadata are included.
 - `robots.txt` and `sitemap.xml` are included.
-- The approved logo master is copied to `website/assets/syn-mark.svg`.
-- Shared design tokens are sourced from `brand/tokens.css` at build time.
+- The approved logo master is in `assets/Syn_logo.png`.
+- Shared design tokens are loaded locally from `/tokens.css`.
 - Responsive navigation, reduced-motion support, keyboard focus and mobile layout are included.
-- Verify a preview URL before attaching the production hostname.
+- Core Web Vitals have not yet been measured on a live Cloudflare deployment.
 
 ## Release guardrails
+
 - Use the `website` branch for this workstream.
 - Do not change the Blogger subdomain, its CNAME, mail records or Google verification records.
-- Do not attach `synai.loc.cc` to production until preview QA is accepted.
-- GitHub installation for `georgesmaks` must be connected to the Cloudflare account that owns `synai.loc.cc` before enabling branch-based automatic deployments.
-
-## Performance and search readiness — 2027-01-02
-
-- Uses the approved `website/assets/Syn_logo.png` (the middle Syn mark from the approved three-mark identity), not the old DNA-only symbol.
-- The whole-logo float/glow and orbit animations were removed. The static Syn mark remains stable; DNA-only movement is not yet approved for production.
-- Google Fonts import removed; system UI font stack used to avoid a third-party font request.
-- Header backdrop blur removed to reduce scroll/rendering cost.
-- Shared design tokens are loaded locally from `/tokens.css`.
-- Images have explicit dimensions; hero logo uses high fetch priority and below-fold logos are lazy loaded.
-- Blog latest-article cards load through Blogger JSONP because the public feed has no CORS header; card titles and summaries are inserted with `textContent`, and article links are restricted to the HTTPS blog host.
-- When Blogger has no public posts, the section shows a neutral empty state instead of failing.
-- Canonical, title, meta description, robots meta, Open Graph/Twitter card data and Organization JSON-LD are included.
-- `robots.txt` and `sitemap.xml` are present. The sitemap currently lists only the root homepage.
-- Core Web Vitals have **not** been measured yet. Run PageSpeed Insights / Lighthouse after a Cloudflare preview is deployed. Targets: LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 at the 75th percentile.
-- Production domain is not attached yet. `synai.loc.cc` currently redirects to Blogger through the active Blogger Redirect domain option. Keep this enabled until Cloudflare Worker preview is deployed and verified, then coordinate DNS + Blogger redirect cutover.
-- Cloudflare deployment remains blocked until the GitHub App installation for `georgesmaks` is connected to the correct Cloudflare `mr.smaks` account.
+- Do not attach `synai.loc.cc` to production until preview QA and the production cutover are explicitly approved.
+- Keep Blogger and Personal Site deployment workflows isolated from this workflow.
