@@ -28,6 +28,12 @@ npx wrangler deploy
 
 No framework or paid dependency is required. Use the Cloudflare account that owns `synai.loc.cc`.
 
+## Motion and responsive behavior
+- The hero DNA emblem uses a slow, restrained float and glow; orbit rings drift subtly.
+- All decorative animation is disabled under `prefers-reduced-motion: reduce`.
+- Mobile navigation is a compact menu; the hero copy, action links and emblem reflow into a single-column layout at phone widths.
+- Main-site mobile overflow corrections were added after local preview inspection.
+
 ## SEO and QA
 - Canonical URL, description and Open Graph metadata are included.
 - `robots.txt` and `sitemap.xml` are included.
