@@ -1,0 +1,59 @@
+name: Deploy Main Site to Cloudflare
+
+on:
+  push:
+    branches:
+      - website
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy-main-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: synai-main-site-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy Main Site
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - name: Check out website branch
+        uses: actions/checkout@v6
+        with:
+          ref: website
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package.json
+
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify Cloudflare CLI
+        run: npx cf --version
+        env:
+          CF_SEND_TELEMETRY: "false"
+
+      - name: Validate static site deployment
+        run: npx cf deploy . --dry-run
+        env:
+          CF_SEND_TELEMETRY: "false"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy Main Site Worker
+        run: npx cf deploy .
+        env:
+          CF_SEND_TELEMETRY: "false"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
