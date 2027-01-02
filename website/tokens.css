@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  --syn-bg: #020503;
+  --syn-surface: #080D09;
+  --syn-surface-raised: #0C140E;
+  --syn-surface-soft: #101B13;
+  --syn-green: #00F078;
+  --syn-green-soft: #8DE8B2;
+  --syn-green-muted: #5FBF89;
+  --syn-green-deep: #07341D;
+  --syn-text: #F2F7F3;
+  --syn-text-soft: #CDD8D0;
+  --syn-muted: #A2B2A7;
+  --syn-muted-strong: #8FA697;
+  --syn-border: #203528;
+  --syn-border-strong: #31583D;
+  --syn-warning: #F0C674;
+  --syn-danger: #FF7777;
+  --syn-font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --syn-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --syn-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --syn-content-max: 1180px;
+  --syn-page-gutter: clamp(20px, 4.2vw, 64px);
+  --syn-control-height: 48px;
+  --syn-radius-sm: 8px;
+  --syn-radius-md: 12px;
+  --syn-radius-lg: 18px;
+  --syn-radius-pill: 999px;
+  --syn-focus: 0 0 0 3px rgba(141, 232, 178, .8);
+  --syn-motion-fast: 160ms;
+  --syn-motion-base: 220ms;
+}
+* { box-sizing: border-box; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--syn-green); outline-offset: 3px; }
+::selection { color: var(--syn-bg); background: var(--syn-green-soft); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
