@@ -1,62 +1,63 @@
 # SYN — Blogger, Main Site & Personal Site
 
-**Repository:** `georgesmaks/blogger-main-personal-3-sites`  
-**Purpose:** one coordinated source repository for three independent SYN web properties. Each property keeps its own identity, story, content, and delivery path.
+One GitHub repository, three independent web properties. Shared brand resources are deliberately separated from each site's source and deployment.
 
-## The three sites
+## Site boundaries
 
-1. **Blogger** — SYN AI Web Wise, the editorial publication at https://blog.synai.loc.cc/ (Google Blogger owns published posts and pages).
-2. **Main Site** — the official SYN website at https://synai.loc.cc/.
-3. **Personal Site** — the separate personal web presence (its production hostname and deployment are tracked independently).
+| Site | Source folder | Platform / deployment | Worker |
+|---|---|---|---|
+| Main Site | `website/` | Cloudflare Workers | `synai-main-website` |
+| Blogger | `blog/` and `backups/blogger/` | Google Blogger | None — Blogger hosts it |
+| Personal Site | `personal/` | To be selected after its hostname/source is confirmed | Not created yet |
 
-These are not one combined website. This repository groups their source, assets, documentation, and operational references while preserving each site's independent identity and deployment.
-
-## Workstreams
-
-- Blogger: `blog` branch → `blog/` directory → Blogger theme/source and publishing support.
-- Main Site: `website` branch → `website/` directory → official main-site source.
-- Personal Site: dedicated folder/branch and deployment mapping to be documented when its canonical hostname and source are confirmed.
-- Shared source: `brand/`, `docs/`, `operations/`.
-
-## Source-of-truth rules
-
-- Linear: project scope, site-specific tasks, milestones, approvals, QA status, and evidence.
-- GitHub: source code, design tokens, assets, theme backups, and release history.
-- Blogger: actual published article/page content and publication state.
-- Notion: brand, identity, editorial, and operating decisions.
-- Slack: notifications and discussion, not a second task tracker.
-- Postman: API contract tests for APIs that belong to these sites.
-- PostHog: analytics only for the explicitly selected site/project; do not reuse the separate SYN API Check analytics project.
-
-## Branch rules
-
-- `main`: approved shared baseline and repository documentation.
-- `website`: Main Site implementation.
-- `blog`: Blogger theme, assets, and blog-specific source.
-- Personal Site work must remain isolated from the other two sites.
-- Use PRs into `main`; preview and QA are required before merge.
-- Do not publish, change production DNS, or replace Blogger's custom domain from a branch commit.
+**These folders are separate deployment roots.** No site may publish from the repository root or another site's directory.
 
 ## Repository layout
 
-- `brand/` — canonical identity, SVG master, and design tokens.
-- `website/` — Main Site source.
-- `blog/` — Blogger theme source, editorial components, and templates.
-- `personal/` — Personal Site source (to be mapped to its confirmed hostname and deployment).
-- `docs/` — architecture, per-site identity, design system, SEO, and integration standards.
-- `operations/` — QA, release checklists, service mapping, and archived snapshots.
+- `website/` — Main Site HTML, Worker entrypoint and Cloudflare config.
+- `blog/` — Blogger theme source, editorial templates and publishing notes.
 - `backups/blogger/` — recoverable Blogger theme backup.
+- `personal/` — reserved, isolated Personal Site workspace.
+- `brand/` — approved shared SYN identity assets and design tokens.
+- `docs/` — architecture and implementation standards.
+- `operations/` — release records and operational references.
+- Root `index.html` — retained as the original design/source reference only; it is not a deployment root.
 
-## Visual system
+## Main Site Worker
 
-SYN Green Terminal is the shared parent-brand design language, not a requirement to erase the individual site's identity. Apply it appropriately to each property while preserving its own story, audience, layout, and content voice. See `docs/design-system.md`.
+- Exact Worker name: `synai-main-website`
+- Config: `website/cloudflare.config.ts`
+- Static assets: `website/public/`
+- Worker handler: `website/src/index.ts`
+- Health check: `/health`
+- Deploy workflow: `.github/workflows/deploy-main-site.yml`
+- Workflow path filter: `website/**` only (plus its own workflow file).
+- Use Cloudflare's `cf` CLI; do not use Wrangler.
 
-## Protected independent projects
+The Main Site workflow runs with `website/` as its working directory. It cannot deploy Blogger or Personal Site.
 
-- `1s.bot.cd` remains an independent product; it is a visual quality reference only.
-- `syn-ai.us.ci` remains separate; preserve all tunnels, services, and mail.
-- Never copy their deployments, secrets, or production records into this repository.
+## Isolation rules
 
-## Free-first policy
+1. Keep each site's source and configuration inside its own folder.
+2. Keep a distinct Worker name, config, workflow and production hostname for every Worker-backed site.
+3. A workflow must have a path filter and working directory matching exactly one site.
+4. Blogger remains hosted and published through Blogger; do not attach a Worker to its hostname.
+5. Personal Site deployment remains disabled until its canonical hostname and platform are confirmed.
+6. Shared `brand/` assets may be consumed by sites, but site-specific content and runtime configuration must not be shared.
+7. Never put secrets in Git. Use per-environment GitHub Actions secrets.
+8. Changes go through a pull request and must be checked before merging.
 
-Use free tiers only. Stop and document a blocker before any paid requirement.
+## Source of truth
+
+- GitHub: code, source assets, documentation and release history.
+- Blogger: live posts, pages and publication state.
+- Linear: project scope, milestones, tasks and approvals.
+- Notion: brand and editorial decisions.
+
+## Protected projects
+
+Do not alter `1s.bot.cd`, `syn-ai.us.ci`, SYN API Check, or the separate API Gateway while working on these sites.
+
+## Cost policy
+
+Free tiers only. Stop and report if a required step needs a paid plan.

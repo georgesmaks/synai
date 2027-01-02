@@ -1,43 +1,42 @@
 # SYN Digital Architecture
 
-## Canonical public properties
-| Property | Role | Platform |
-|---|---|---|
-| https://synai.loc.cc/ | Official parent website | Cloudflare Workers (Free target) |
-| https://blog.synai.loc.cc/ | Official editorial publication | Blogger |
-| Google Sites | Supporting Google ecosystem presence only | Google Sites |
+## Three independent properties
 
-No further public hostnames are approved now.
+| Property | Source | Hosting / delivery | Boundary |
+|---|---|---|---|
+| Main Site — https://synai.loc.cc/ | `website/` | Cloudflare Worker `synai-main-website` | Own config, assets and deploy workflow |
+| Blogger — https://blog.synai.loc.cc/ | `blog/` and `backups/blogger/` | Google Blogger | Blogger owns live publishing; no Worker |
+| Personal Site | `personal/` | Not selected yet | Isolated workspace; no deployment until hostname/platform is confirmed |
 
-## Delivery model
-One repository, one Linear project, two independent workstreams and one shared platform lane.
+## Repository isolation
 
-- Main website → `website` branch.
-- Blog → `blog` branch.
-- Shared brand/design/docs → `main`, promoted through PRs.
+One repository is used for coordinated ownership, not to combine the sites into one application.
 
-## Services
-- Cloudflare: DNS, Workers, inbound Email Routing.
-- Blogger: editorial CMS.
-- Google Search Console: indexing and organic search.
-- GA4: only after verifying the correct property and avoiding duplicate tracking.
-- AdSense: existing user-managed account; preserve it.
-- Notion: durable brand/editorial handbook.
-- Slack: notifications only.
-- Postman: API contracts/tests when endpoints exist.
-- PostHog: do not use the connected SYN API Check project for this website. A dedicated project is required; verify availability before adding.
-- Canva: optional campaign exports, not design source of truth.
-- Context7: current docs for implementation.
-- Product Design: full design workflow only in Work mode.
-- tldraw: architecture diagrams and flows.
+- `website/`, `blog/`, and `personal/` are independent source roots.
+- Each Worker-backed site must have its own `cf/config`, Worker name, static asset directory and CI workflow.
+- Every workflow must run from its own site folder and filter changes to that folder.
+- The root `index.html` is a preserved design reference only. It is not a build or deployment entrypoint.
+- `brand/` is shared identity material only. It must not contain site content or deployment settings.
 
-## Deployment
-Build a static-first, interactive-when-needed website on Cloudflare Workers. Preview branch deployments before production. Do not change root DNS until the new site is ready and rollback is documented.
+## Main Site delivery
 
-Astro's current Cloudflare integration documentation has removed the Pages adapter and points users to Workers; do not start an Astro Pages deployment based on old tutorials.
+- Worker: `synai-main-website`
+- Config: `website/cloudflare.config.ts`
+- Static assets: `website/public/`
+- Entrypoint: `website/src/index.ts`
+- Workflow: `.github/workflows/deploy-main-site.yml`
+- Health endpoint: `/health`
+- CLI: Cloudflare `cf` only; do not use Wrangler.
+- The workflow working directory is `website/` and its path filter is restricted to Main Site files.
 
-## Blogger migration
-Current Blogger mapping must be read before cutover. Keep the currently live URL intact until Blogger provides the exact CNAME pair for `blog.synai.loc.cc`, DNS is ready and Blogger HTTPS is available.
+## Blogger
 
-## Protected services
-Do not change `1s.bot.cd`, `syn-ai.us.ci`, existing server tunnels, API services, email routing or unrelated repositories.
+Blogger remains the CMS and host for posts and pages. The repository stores theme/source backups and supporting assets only. Never deploy Blogger content through the Main Site Worker.
+
+## Personal Site
+
+The folder is reserved and isolated. Do not select a hostname, deploy a Worker, or route DNS until the canonical Personal Site hostname and hosting choice are explicitly confirmed.
+
+## Protected independent services
+
+Do not change `1s.bot.cd`, `syn-ai.us.ci`, existing server tunnels, API services, email routing, SYN API Check or the separate API Gateway.
