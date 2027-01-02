@@ -3,7 +3,7 @@ name: Deploy SYN Main Site
 on:
   push:
     branches:
-      - main
+      - main-site-worker
     paths:
       - "website/**"
       - ".github/workflows/deploy-main-site.yml"
