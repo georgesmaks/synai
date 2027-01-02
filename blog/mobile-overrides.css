@@ -1,0 +1,220 @@
+/* SYN AI Web Wise — mobile layout corrections
+   Keep this file synchronized with the final override block in the live Blogger theme.
+   Target: narrow phones through 760px; no fixed-width assumptions.
+*/
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 320px !important;
+    overflow-x: clip !important;
+  }
+
+  .syn-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    padding-inline: 16px !important;
+  }
+
+  .syn-header-top {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+
+  .syn-brand-group,
+  .syn-header-section,
+  .syn-header-section .widget,
+  .syn-header-section .widget-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .syn-brand-group {
+    align-items: flex-start !important;
+  }
+
+  .syn-site-title,
+  .syn-site-title a {
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+  }
+
+  .syn-site-tagline {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.45 !important;
+  }
+
+  .syn-header-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+
+  .syn-header-actions > *,
+  .syn-search-form,
+  .syn-search-form .widget-content {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .syn-search-form {
+    display: flex !important;
+  }
+
+  .syn-search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .syn-menu-toggle {
+    width: auto !important;
+    min-width: 64px !important;
+    white-space: nowrap !important;
+  }
+
+  .syn-nav-bar.is-open {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .syn-nav-list {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .syn-nav-list li,
+  .syn-nav-list a {
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .syn-main-wrap,
+  .syn-grid,
+  .syn-content-col,
+  .syn-sidebar-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .syn-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .syn-hero-strip,
+  .syn-featured-card,
+  .syn-posts-feed,
+  .syn-post-card,
+  .syn-sidebar-col,
+  .syn-sidebar-col .widget {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .syn-hero-title {
+    font-size: clamp(1.55rem, 7vw, 2rem) !important;
+    overflow-wrap: anywhere;
+  }
+
+  .syn-hero-desc,
+  .syn-post-title,
+  .syn-post-snippet,
+  .syn-featured-title {
+    overflow-wrap: anywhere;
+  }
+
+  .syn-footer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .syn-footer-bottom {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px 16px !important;
+  }
+
+  .syn-post-card img,
+  .syn-featured-card img,
+  .post-body img,
+  .profile-img {
+    display: block;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .post-body pre,
+  .post-body table {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .post-body pre {
+    white-space: pre;
+  }
+
+  .post-body iframe,
+  .post-body video,
+  .post-body embed {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .syn-container {
+    padding-inline: 12px !important;
+  }
+
+  .syn-brand-mark,
+  .syn-brand-mark svg {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .syn-brand-group {
+    gap: 9px !important;
+  }
+
+  .syn-site-title,
+  .syn-site-title a {
+    font-size: 1rem !important;
+  }
+
+  .syn-search-form {
+    padding-left: 10px !important;
+  }
+
+  .syn-search-submit {
+    min-width: 40px !important;
+    padding-inline: 9px !important;
+  }
+
+  .syn-menu-toggle {
+    min-width: 58px !important;
+    padding-inline: 9px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syn-post-card,
+  .syn-search-form,
+  .syn-menu-toggle {
+    transition: none !important;
+  }
+}
