@@ -1,0 +1,15 @@
+{
+  "name": "synai-main-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "check": "cf deploy --dry-run"
+  },
+  "devDependencies": {
+    "cf": "latest",
+    "typescript": "latest"
+  }
+}
