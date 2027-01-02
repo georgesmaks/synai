@@ -6,7 +6,7 @@ One GitHub repository, three independent web properties. Shared brand resources 
 
 | Site | Source folder | Platform / deployment | Worker |
 |---|---|---|---|
-| Main Site | `website/` | Cloudflare Workers | `synai-main-website` |
+| Main Site | `website/` | Cloudflare Workers — clean setup pending | Not deployed |
 | Blogger | `blog/` and `backups/blogger/` | Google Blogger | None — Blogger hosts it |
 | Personal Site | `personal/` | To be selected after its hostname/source is confirmed | Not created yet |
 
@@ -14,7 +14,7 @@ One GitHub repository, three independent web properties. Shared brand resources 
 
 ## Repository layout
 
-- `website/` — Main Site HTML, Worker entrypoint and Cloudflare config.
+- `website/` — Main Site HTML and design source.
 - `blog/` — Blogger theme source, editorial templates and publishing notes.
 - `backups/blogger/` — recoverable Blogger theme backup.
 - `personal/` — reserved, isolated Personal Site workspace.
@@ -23,26 +23,17 @@ One GitHub repository, three independent web properties. Shared brand resources 
 - `operations/` — release records and operational references.
 - Root `index.html` — retained as the original design/source reference only; it is not a deployment root.
 
-## Main Site Worker
+## Main Site deployment
 
-- Exact Worker name: `synai-main-website`
-- Config: `website/cloudflare.config.ts`
-- Static assets: `website/public/`
-- Worker handler: `website/src/index.ts`
-- Health check: `/health`
-- Deploy workflow: `.github/workflows/deploy-main-site.yml`
-- Workflow path filter: `website/**` only (plus its own workflow file).
-- Use Cloudflare's `cf` CLI; do not use Wrangler.
-
-The Main Site workflow runs with `website/` as its working directory. It cannot deploy Blogger or Personal Site.
+The Main Site hosting and Worker configuration will be created cleanly after the site source and deployment flow are verified. No legacy Worker configuration or deployment workflow is retained.
 
 ## Isolation rules
 
 1. Keep each site's source and configuration inside its own folder.
-2. Keep a distinct Worker name, config, workflow and production hostname for every Worker-backed site.
+2. Keep a distinct runtime configuration, deployment workflow and production hostname for every independently deployed site.
 3. A workflow must have a path filter and working directory matching exactly one site.
 4. Blogger remains hosted and published through Blogger; do not attach a Worker to its hostname.
-5. Personal Site deployment remains disabled until its canonical hostname and platform are confirmed.
+5. Personal Site deployment remains independent of the Main Site and must use its own hostname and platform configuration.
 6. Shared `brand/` assets may be consumed by sites, but site-specific content and runtime configuration must not be shared.
 7. Never put secrets in Git. Use per-environment GitHub Actions secrets.
 8. Changes go through a pull request and must be checked before merging.
